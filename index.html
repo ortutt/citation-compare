@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -10,365 +11,366 @@
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  body {
-    min-height: 100vh;
-    background: #f4f6f9;
-    color: #1a2035;
-    font-family: 'DM Sans', sans-serif;
-  }
+body {
+min-height: 100vh;
+background: #f4f6f9;
+color: #1a2035;
+font-family: ‘DM Sans’, sans-serif;
+}
 
-  header {
-    border-bottom: 1px solid #dde2ec;
-    padding: 26px 40px;
-    display: flex;
-    align-items: baseline;
-    gap: 16px;
-    background: #ffffff;
-  }
+header {
+border-bottom: 1px solid #dde2ec;
+padding: 26px 40px;
+display: flex;
+align-items: baseline;
+gap: 16px;
+background: #ffffff;
+}
 
-  header h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 24px;
-    font-weight: 600;
-    color: #1a2035;
-    letter-spacing: 0.01em;
-  }
+header h1 {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 24px;
+font-weight: 600;
+color: #1a2035;
+letter-spacing: 0.01em;
+}
 
-  header span {
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #8a96b0;
-  }
+header span {
+font-size: 11px;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: #8a96b0;
+}
 
-  main {
-    max-width: 780px;
-    margin: 0 auto;
-    padding: 44px 24px 80px;
-  }
+main {
+max-width: 780px;
+margin: 0 auto;
+padding: 44px 24px 80px;
+}
 
-  /* Settings */
-  .settings-toggle {
-    font-size: 11px;
-    color: #8a96b0;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    cursor: pointer;
-    background: none;
-    border: none;
-    padding: 0;
-    margin-bottom: 18px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-family: 'IBM Plex Mono', monospace;
-    transition: color 0.15s;
-  }
-  .settings-toggle:hover { color: #2a6dd9; }
+/* Settings */
+.settings-toggle {
+font-size: 11px;
+color: #8a96b0;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+cursor: pointer;
+background: none;
+border: none;
+padding: 0;
+margin-bottom: 18px;
+display: flex;
+align-items: center;
+gap: 6px;
+font-family: ‘IBM Plex Mono’, monospace;
+transition: color 0.15s;
+}
+.settings-toggle:hover { color: #2a6dd9; }
 
-  .settings-panel {
-    background: #ffffff;
-    border: 1px solid #dde2ec;
-    border-radius: 10px;
-    padding: 20px 24px;
-    margin-bottom: 24px;
-    display: none;
-  }
-  .settings-panel.open { display: block; }
+.settings-panel {
+background: #ffffff;
+border: 1px solid #dde2ec;
+border-radius: 10px;
+padding: 20px 24px;
+margin-bottom: 24px;
+display: none;
+}
+.settings-panel.open { display: block; }
 
-  .settings-panel label {
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #8a96b0;
-    display: block;
-    margin-bottom: 8px;
-  }
+.settings-panel label {
+font-size: 11px;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: #8a96b0;
+display: block;
+margin-bottom: 8px;
+}
 
-  .settings-panel small {
-    display: block;
-    font-size: 11px;
-    color: #8a96b0;
-    margin-top: 8px;
-    line-height: 1.5;
-  }
+.settings-panel small {
+display: block;
+font-size: 11px;
+color: #8a96b0;
+margin-top: 8px;
+line-height: 1.5;
+}
 
-  /* Input row */
-  .input-row {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 44px;
-  }
+/* Input row */
+.input-row {
+display: flex;
+gap: 10px;
+margin-bottom: 44px;
+}
 
-  input[type="text"], input[type="password"] {
-    flex: 1;
-    background: #ffffff;
-    border: 1px solid #dde2ec;
-    border-radius: 8px;
-    color: #1a2035;
-    font-size: 13.5px;
-    padding: 14px 18px;
-    font-family: 'IBM Plex Mono', monospace;
-    transition: border-color 0.2s;
-    outline: none;
-  }
-  input[type="text"]:focus, input[type="password"]:focus { border-color: #2a6dd9; }
+input[type=“text”], input[type=“password”] {
+flex: 1;
+background: #ffffff;
+border: 1px solid #dde2ec;
+border-radius: 8px;
+color: #1a2035;
+font-size: 13.5px;
+padding: 14px 18px;
+font-family: ‘IBM Plex Mono’, monospace;
+transition: border-color 0.2s;
+outline: none;
+}
+input[type=“text”]:focus, input[type=“password”]:focus { border-color: #2a6dd9; }
 
-  button.primary {
-    background: #2a6dd9;
-    color: #ffffff;
-    border: none;
-    border-radius: 8px;
-    padding: 14px 26px;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    font-family: 'DM Sans', sans-serif;
-    white-space: nowrap;
-    transition: opacity 0.15s;
-  }
-  button.primary:hover:not(:disabled) { opacity: 0.82; }
-  button.primary:disabled { opacity: 0.5; cursor: not-allowed; }
+button.primary {
+background: #2a6dd9;
+color: #ffffff;
+border: none;
+border-radius: 8px;
+padding: 14px 26px;
+font-size: 12px;
+font-weight: 700;
+cursor: pointer;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+font-family: ‘DM Sans’, sans-serif;
+white-space: nowrap;
+transition: opacity 0.15s;
+}
+button.primary:hover:not(:disabled) { opacity: 0.82; }
+button.primary:disabled { opacity: 0.5; cursor: not-allowed; }
 
-  button.secondary {
-    background: #f0f3f8;
-    color: #4a5a7a;
-    border: 1px solid #dde2ec;
-    border-radius: 6px;
-    padding: 10px 16px;
-    font-size: 11px;
-    font-weight: 500;
-    cursor: pointer;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    font-family: 'DM Sans', sans-serif;
-    transition: all 0.15s;
-    margin-top: 10px;
-  }
-  button.secondary:hover { background: #dde2ec; color: #1a2035; }
+button.secondary {
+background: #f0f3f8;
+color: #4a5a7a;
+border: 1px solid #dde2ec;
+border-radius: 6px;
+padding: 10px 16px;
+font-size: 11px;
+font-weight: 500;
+cursor: pointer;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+font-family: ‘DM Sans’, sans-serif;
+transition: all 0.15s;
+margin-top: 10px;
+}
+button.secondary:hover { background: #dde2ec; color: #1a2035; }
 
-  /* Cards */
-  .card {
-    background: #ffffff;
-    border: 1px solid #dde2ec;
-    border-radius: 12px;
-    padding: 26px 30px;
-    margin-bottom: 16px;
-    animation: fadeUp 0.45s ease forwards;
-  }
+/* Cards */
+.card {
+background: #ffffff;
+border: 1px solid #dde2ec;
+border-radius: 12px;
+padding: 26px 30px;
+margin-bottom: 16px;
+animation: fadeUp 0.45s ease forwards;
+}
 
-  .card-label {
-    font-size: 10px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: #8a96b0;
-    font-weight: 500;
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
+.card-label {
+font-size: 10px;
+letter-spacing: 0.16em;
+text-transform: uppercase;
+color: #8a96b0;
+font-weight: 500;
+margin-bottom: 10px;
+display: flex;
+align-items: center;
+gap: 8px;
+flex-wrap: wrap;
+}
 
-  .paper-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 22px;
-    font-weight: 500;
-    color: #1a2035;
-    line-height: 1.45;
-    margin-bottom: 10px;
-  }
+.paper-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 22px;
+font-weight: 500;
+color: #1a2035;
+line-height: 1.45;
+margin-bottom: 10px;
+}
 
-  .authors {
-    font-size: 13px;
-    color: #4a5a7a;
-    line-height: 1.65;
-    margin-bottom: 8px;
-  }
+.authors {
+font-size: 13px;
+color: #4a5a7a;
+line-height: 1.65;
+margin-bottom: 8px;
+}
 
-  .meta {
-    font-size: 12px;
-    color: #8a96b0;
-    font-family: 'IBM Plex Mono', monospace;
-  }
+.meta {
+font-size: 12px;
+color: #8a96b0;
+font-family: ‘IBM Plex Mono’, monospace;
+}
 
-  .meta .doi { color: #2a6dd9; }
+.meta .doi { color: #2a6dd9; }
 
-  /* Citation grid */
-  .cit-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    margin-bottom: 16px;
-    animation: fadeUp 0.45s 0.1s ease both;
-  }
+/* Citation grid */
+.cit-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 14px;
+margin-bottom: 16px;
+animation: fadeUp 0.45s 0.1s ease both;
+}
 
-  .cit-card {
-    background: #ffffff;
-    border-radius: 12px;
-    padding: 24px 26px;
-  }
+.cit-card {
+background: #ffffff;
+border-radius: 12px;
+padding: 24px 26px;
+}
 
-  .cit-source {
-    font-size: 10px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    font-weight: 600;
-    margin-bottom: 10px;
-  }
+.cit-source {
+font-size: 10px;
+letter-spacing: 0.16em;
+text-transform: uppercase;
+font-weight: 600;
+margin-bottom: 10px;
+}
 
-  .cit-num {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 52px;
-    font-weight: 500;
-    line-height: 1;
-    margin-bottom: 4px;
-  }
+.cit-num {
+font-family: ‘IBM Plex Mono’, monospace;
+font-size: 52px;
+font-weight: 500;
+line-height: 1;
+margin-bottom: 4px;
+}
 
-  .cit-sub {
-    font-size: 11px;
-    color: #8a96b0;
-  }
+.cit-sub {
+font-size: 11px;
+color: #8a96b0;
+}
 
-  /* Percentile */
-  .pct-card { animation: fadeUp 0.45s 0.2s ease both; }
+/* Percentile */
+.pct-card { animation: fadeUp 0.45s 0.2s ease both; }
 
-  .big-pct {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 68px;
-    font-weight: 500;
-    line-height: 1;
-  }
+.big-pct {
+font-family: ‘IBM Plex Mono’, monospace;
+font-size: 68px;
+font-weight: 500;
+line-height: 1;
+}
 
-  .pct-suffix {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 28px;
-    color: #8a96b0;
-    margin-left: 8px;
-    vertical-align: bottom;
-    line-height: 1.2;
-  }
+.pct-suffix {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 28px;
+color: #8a96b0;
+margin-left: 8px;
+vertical-align: bottom;
+line-height: 1.2;
+}
 
-  .pct-desc {
-    font-size: 13px;
-    color: #4a5a7a;
-    margin-top: 6px;
-    margin-bottom: 20px;
-  }
+.pct-desc {
+font-size: 13px;
+color: #4a5a7a;
+margin-top: 6px;
+margin-bottom: 20px;
+}
 
-  .bar-track {
-    height: 6px;
-    border-radius: 3px;
-    background: linear-gradient(to right, #a8c4f0, #2a6dd9, #f0c040, #e07c44, #d14545);
-    position: relative;
-    margin-bottom: 6px;
-  }
+.bar-track {
+height: 6px;
+border-radius: 3px;
+background: linear-gradient(to right, #a8c4f0, #2a6dd9, #f0c040, #e07c44, #d14545);
+position: relative;
+margin-bottom: 6px;
+}
 
-  .bar-marker {
-    position: absolute;
-    top: -7px;
-    width: 20px;
-    height: 20px;
-    background: #ffffff;
-    border-radius: 50%;
-    border: 3px solid #ffffff;
-    box-shadow: 0 0 0 2px #2a6dd9, 0 2px 6px rgba(0,0,0,0.15);
-    transform: translateX(-50%);
-  }
+.bar-marker {
+position: absolute;
+top: -7px;
+width: 20px;
+height: 20px;
+background: #ffffff;
+border-radius: 50%;
+border: 3px solid #ffffff;
+box-shadow: 0 0 0 2px #2a6dd9, 0 2px 6px rgba(0,0,0,0.15);
+transform: translateX(-50%);
+}
 
-  .bar-ticks {
-    display: flex;
-    justify-content: space-between;
-    font-size: 10px;
-    color: #8a96b0;
-    margin-bottom: 22px;
-  }
+.bar-ticks {
+display: flex;
+justify-content: space-between;
+font-size: 10px;
+color: #8a96b0;
+margin-bottom: 22px;
+}
 
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
-    background: #dde2ec;
-    border-radius: 8px;
-    overflow: hidden;
-  }
+.stats-grid {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 1px;
+background: #dde2ec;
+border-radius: 8px;
+overflow: hidden;
+}
 
-  .stat-cell {
-    background: #f4f6f9;
-    padding: 16px 12px;
-    text-align: center;
-  }
+.stat-cell {
+background: #f4f6f9;
+padding: 16px 12px;
+text-align: center;
+}
 
-  .stat-val {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 18px;
-    color: #1a2035;
-    margin-bottom: 4px;
-  }
+.stat-val {
+font-family: ‘IBM Plex Mono’, monospace;
+font-size: 18px;
+color: #1a2035;
+margin-bottom: 4px;
+}
 
-  .stat-lbl {
-    font-size: 10px;
-    color: #8a96b0;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-  }
+.stat-lbl {
+font-size: 10px;
+color: #8a96b0;
+text-transform: uppercase;
+letter-spacing: 0.1em;
+}
 
-  .note-text {
-    font-size: 11.5px;
-    color: #8a96b0;
-    margin-top: 14px;
-    line-height: 1.6;
-  }
+.note-text {
+font-size: 11.5px;
+color: #8a96b0;
+margin-top: 14px;
+line-height: 1.6;
+}
 
-  .conf-badge {
-    display: inline-block;
-    font-size: 9px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    padding: 2px 8px;
-    border-radius: 4px;
-    font-weight: 600;
-  }
-  .conf-high   { background: #e8f7ef; color: #2a7a50; border: 1px solid #b8e0cc; }
-  .conf-medium { background: #fef8e8; color: #8a6010; border: 1px solid #f0d880; }
-  .conf-low    { background: #f3eef8; color: #6a40a0; border: 1px solid #d0b8e8; }
+.conf-badge {
+display: inline-block;
+font-size: 9px;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+padding: 2px 8px;
+border-radius: 4px;
+font-weight: 600;
+}
+.conf-high   { background: #e8f7ef; color: #2a7a50; border: 1px solid #b8e0cc; }
+.conf-medium { background: #fef8e8; color: #8a6010; border: 1px solid #f0d880; }
+.conf-low    { background: #f3eef8; color: #6a40a0; border: 1px solid #d0b8e8; }
 
-  /* Loading */
-  .loading-box {
-    background: #ffffff;
-    border: 1px solid #dde2ec;
-    border-radius: 12px;
-    padding: 32px;
-    text-align: center;
-    margin-bottom: 16px;
-  }
+/* Loading */
+.loading-box {
+background: #ffffff;
+border: 1px solid #dde2ec;
+border-radius: 12px;
+padding: 32px;
+text-align: center;
+margin-bottom: 16px;
+}
 
-  .loading-text {
-    font-size: 13px;
-    color: #8a96b0;
-    font-family: 'IBM Plex Mono', monospace;
-    animation: pulse 1.6s infinite;
-  }
+.loading-text {
+font-size: 13px;
+color: #8a96b0;
+font-family: ‘IBM Plex Mono’, monospace;
+animation: pulse 1.6s infinite;
+}
 
-  /* Error */
-  .error-box {
-    background: #fff5f7;
-    border: 1px solid #f0b8c0;
-    border-radius: 12px;
-    padding: 18px 22px;
-    color: #c03050;
-    font-size: 13px;
-    margin-bottom: 16px;
-  }
+/* Error */
+.error-box {
+background: #fff5f7;
+border: 1px solid #f0b8c0;
+border-radius: 12px;
+padding: 18px 22px;
+color: #c03050;
+font-size: 13px;
+margin-bottom: 16px;
+}
 
-  /* Animations */
-  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
-  @keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+/* Animations */
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
 
-  #results { display: none; }
+#results { display: none; }
 </style>
+
 </head>
 <body>
 
@@ -380,6 +382,7 @@
 <main>
 
   <!-- Settings -->
+
   <button class="settings-toggle" onclick="toggleSettings()">
     ⚙ Scholar API key settings
   </button>
@@ -394,6 +397,7 @@
   </div>
 
   <!-- DOI input -->
+
   <div class="input-row">
     <input type="text" id="doiInput"
       placeholder="DOI or article URL — e.g. 10.1017/S0003055422000338"
@@ -402,76 +406,81 @@
   </div>
 
   <!-- Loading -->
+
   <div class="loading-box" id="loadingBox" style="display:none">
     <p class="loading-text" id="loadingText">Working…</p>
   </div>
 
   <!-- Error -->
+
   <div class="error-box" id="errorBox" style="display:none"></div>
 
   <!-- Results -->
+
   <div id="results">
 
-    <!-- Paper info -->
-    <div class="card" id="paperCard">
-      <div class="card-label">Article</div>
-      <div class="paper-title" id="paperTitle"></div>
-      <div class="authors" id="paperAuthors"></div>
-      <div class="meta" id="paperMeta"></div>
-    </div>
+```
+<!-- Paper info -->
+<div class="card" id="paperCard">
+  <div class="card-label">Article</div>
+  <div class="paper-title" id="paperTitle"></div>
+  <div class="authors" id="paperAuthors"></div>
+  <div class="meta" id="paperMeta"></div>
+</div>
 
-    <!-- Citations -->
-    <div class="cit-grid">
-      <div class="cit-card" style="border: 1px solid #c8d8f8">
-        <div class="cit-source" style="color:#4c8ef5">CrossRef</div>
-        <div class="cit-num" style="color:#4c8ef5" id="xrefNum">—</div>
-        <div class="cit-sub">citations recorded</div>
-      </div>
-      <div class="cit-card" style="border: 1px solid #b8e8d0">
-        <div class="cit-source" style="color:#4dba82">Google Scholar</div>
-        <div class="cit-num" style="color:#4dba82" id="scholarNum">—</div>
-        <div class="cit-sub" id="scholarSub">—</div>
-      </div>
-    </div>
+<!-- Citations -->
+<div class="cit-grid">
+  <div class="cit-card" style="border: 1px solid #c8d8f8">
+    <div class="cit-source" style="color:#4c8ef5">CrossRef</div>
+    <div class="cit-num" style="color:#4c8ef5" id="xrefNum">—</div>
+    <div class="cit-sub">citations recorded</div>
+  </div>
+  <div class="cit-card" style="border: 1px solid #b8e8d0">
+    <div class="cit-source" style="color:#4dba82">Google Scholar</div>
+    <div class="cit-num" style="color:#4dba82" id="scholarNum">—</div>
+    <div class="cit-sub" id="scholarSub">—</div>
+  </div>
+</div>
 
-    <!-- Percentile -->
-    <div class="card pct-card" id="pctCard" style="display:none">
-      <div class="card-label" id="pctLabel"></div>
-      <div style="display:flex; align-items:flex-end; gap:4px; margin-bottom:4px">
-        <span class="big-pct" id="pctNum"></span>
-        <span class="pct-suffix">th percentile</span>
-      </div>
-      <p class="pct-desc" id="pctDesc"></p>
-      <div class="bar-track">
-        <div class="bar-marker" id="barMarker"></div>
-      </div>
-      <div class="bar-ticks">
-        <span>0</span><span>25</span><span>50</span><span>75</span><span>100</span>
-      </div>
-      <div class="stats-grid">
-        <div class="stat-cell">
-          <div class="stat-val" id="statThis">—</div>
-          <div class="stat-lbl">This article</div>
-        </div>
-        <div class="stat-cell">
-          <div class="stat-val" id="statMedian">—</div>
-          <div class="stat-lbl">Median</div>
-        </div>
-        <div class="stat-cell">
-          <div class="stat-val" id="statMean">—</div>
-          <div class="stat-lbl">Mean</div>
-        </div>
-        <div class="stat-cell">
-          <div class="stat-val" id="statP90">—</div>
-          <div class="stat-lbl">90th pct.</div>
-        </div>
-      </div>
-      <p class="note-text" id="pctNote"></p>
+<!-- Percentile -->
+<div class="card pct-card" id="pctCard" style="display:none">
+  <div class="card-label" id="pctLabel"></div>
+  <div style="display:flex; align-items:flex-end; gap:4px; margin-bottom:4px">
+    <span class="big-pct" id="pctNum"></span>
+    <span class="pct-suffix">th percentile</span>
+  </div>
+  <p class="pct-desc" id="pctDesc"></p>
+  <div class="bar-track">
+    <div class="bar-marker" id="barMarker"></div>
+  </div>
+  <div class="bar-ticks">
+    <span>0</span><span>25</span><span>50</span><span>75</span><span>100</span>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-cell">
+      <div class="stat-val" id="statThis">—</div>
+      <div class="stat-lbl">This article</div>
     </div>
+    <div class="stat-cell">
+      <div class="stat-val" id="statMedian">—</div>
+      <div class="stat-lbl">Median</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-val" id="statMean">—</div>
+      <div class="stat-lbl">Mean</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-val" id="statP90">—</div>
+      <div class="stat-lbl">90th pct.</div>
+    </div>
+  </div>
+  <p class="note-text" id="pctNote"></p>
+</div>
 
-    <div class="card" id="noPctCard" style="display:none; color:#2e3d5e; font-size:13px">
-      Percentile data unavailable for this journal and year.
-    </div>
+<div class="card" id="noPctCard" style="display:none; color:#2e3d5e; font-size:13px">
+  Percentile data unavailable for this journal and year.
+</div>
+```
 
   </div><!-- /results -->
 
@@ -582,12 +591,14 @@ async function fetchScholar(doi, title, apiKey) {
       },
       body: JSON.stringify({
         model: ANTHROPIC_MODEL,
-        max_tokens: 500,
+        max_tokens: 100,
         tools: [{ type: 'web_search_20250305', name: 'web_search' }],
-        messages: [{
-          role: 'user',
-          content: `Search Google Scholar for the paper with DOI ${doi} titled "${title}" and find its "Cited by N" count. YOUR ENTIRE RESPONSE MUST BE ONLY THIS JSON OBJECT AND NOTHING ELSE — no sentences, no explanation, no markdown: {"citations": 42, "found": true}`
-        }],
+        messages: [
+          {
+            role: 'user',
+            content: `Search Google Scholar for the article titled "${title}" (DOI: ${doi}). Find the "Cited by N" number on its Scholar page. Reply with ONLY the integer — just the number, nothing else. If you cannot find it, reply with the single word: null`
+          }
+        ],
       }),
     });
     const d = await r.json();
@@ -595,32 +606,22 @@ async function fetchScholar(doi, title, apiKey) {
       const msg = d.error?.message || `HTTP ${r.status}`;
       return { found: false, citations: null, error: msg };
     }
-    const text = (d.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
-    // Strip fences
-    const clean = text.replace(/```(?:json)?/gi, '').replace(/```/g, '').trim();
-    // Try parse
-    for (const src of [clean, text]) {
-      const start = src.indexOf('{'), end = src.lastIndexOf('}');
-      if (start !== -1 && end > start) {
-        try {
-          const p = JSON.parse(src.slice(start, end + 1));
-          if (typeof p.citations === 'number') return { found: true, citations: p.citations };
-          if (p.found === false) return { found: false, citations: null };
-        } catch {}
-      }
-    }
-    // Last resort: extract any citation number from prose
+    const text = (d.content || []).filter(b => b.type === 'text').map(b => b.text).join('').trim();
+    // Try direct integer parse first
+    const direct = parseInt(text);
+    if (!isNaN(direct)) return { found: true, citations: direct };
+    // Scan for any number in the response
     const patterns = [
-      /"citations"\s*:\s*(\d+)/,
-      /[Cc]ited by[:\s]+(\d+)/,
-      /(\d+)\s+citations?/,
-      /citation count[:\s]+(\d+)/i,
+      /[Cc]ited by\D{0,5}(\d+)/,
+      /(\d+)\s+citations?/i,
+      /citation[s]?\D{0,10}(\d+)/i,
+      /(\d+)/,
     ];
     for (const pat of patterns) {
-      const nm = text.match(pat);
-      if (nm) return { found: true, citations: parseInt(nm[1]) };
+      const m = text.match(pat);
+      if (m) return { found: true, citations: parseInt(m[1]) };
     }
-    return { found: false, citations: null, error: 'parse failed: ' + text.slice(0, 80) };
+    return { found: false, citations: null };
   } catch(e) {
     return { found: false, citations: null, error: e.message };
   }
@@ -748,5 +749,6 @@ async function lookup() {
   }
 }
 </script>
+
 </body>
 </html>
