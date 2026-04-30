@@ -586,7 +586,7 @@ async function fetchScholar(doi, title, apiKey) {
         tools: [{ type: 'web_search_20250305', name: 'web_search' }],
         messages: [{
           role: 'user',
-          content: `Search Google Scholar (scholar.google.com) for the paper with DOI ${doi} titled "${title}". Find the "Cited by N" number. Reply ONLY with valid JSON, no markdown, no backticks: {"citations": NUMBER_OR_NULL, "found": true_or_false}`
+          content: `Search Google Scholar for the paper with DOI ${doi} titled "${title}" and find its "Cited by N" count. YOUR ENTIRE RESPONSE MUST BE ONLY THIS JSON OBJECT AND NOTHING ELSE — no sentences, no explanation, no markdown: {"citations": 42, "found": true}`
         }],
       }),
     });
@@ -609,9 +609,17 @@ async function fetchScholar(doi, title, apiKey) {
         } catch {}
       }
     }
-    // Last resort: extract number
-    const nm = text.match(/"citations"\s*:\s*(\d+)/);
-    if (nm) return { found: true, citations: parseInt(nm[1]) };
+    // Last resort: extract any citation number from prose
+    const patterns = [
+      /"citations"\s*:\s*(\d+)/,
+      /[Cc]ited by[:\s]+(\d+)/,
+      /(\d+)\s+citations?/,
+      /citation count[:\s]+(\d+)/i,
+    ];
+    for (const pat of patterns) {
+      const nm = text.match(pat);
+      if (nm) return { found: true, citations: parseInt(nm[1]) };
+    }
     return { found: false, citations: null, error: 'parse failed: ' + text.slice(0, 80) };
   } catch(e) {
     return { found: false, citations: null, error: e.message };
