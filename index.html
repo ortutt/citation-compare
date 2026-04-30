@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Citation Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    background: #070c15;
+    color: #ddd8ce;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  header {
+    border-bottom: 1px solid #141d30;
+    padding: 26px 40px;
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    background: #07090f;
+  }
+
+  header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: #ede7da;
+    letter-spacing: 0.01em;
+  }
+
+  header span {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #2e3d5e;
+  }
+
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 44px 24px 80px;
+  }
+
+  /* Settings */
+  .settings-toggle {
+    font-size: 11px;
+    color: #2e3d5e;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'IBM Plex Mono', monospace;
+    transition: color 0.15s;
+  }
+  .settings-toggle:hover { color: #c9a843; }
+
+  .settings-panel {
+    background: #0a1020;
+    border: 1px solid #16213a;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    display: none;
+  }
+  .settings-panel.open { display: block; }
+
+  .settings-panel label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #2e3d5e;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .settings-panel small {
+    display: block;
+    font-size: 11px;
+    color: #2e3d5e;
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+
+  /* Input row */
+  .input-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 44px;
+  }
+
+  input[type="text"], input[type="password"] {
+    flex: 1;
+    background: #0c1220;
+    border: 1px solid #182038;
+    border-radius: 8px;
+    color: #ddd8ce;
+    font-size: 13.5px;
+    padding: 14px 18px;
+    font-family: 'IBM Plex Mono', monospace;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  input[type="text"]:focus, input[type="password"]:focus { border-color: #c9a843; }
+
+  button.primary {
+    background: #c9a843;
+    color: #080c14;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 26px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif;
+    white-space: nowrap;
+    transition: opacity 0.15s;
+  }
+  button.primary:hover:not(:disabled) { opacity: 0.82; }
+  button.primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  button.secondary {
+    background: #141d30;
+    color: #8a96b0;
+    border: 1px solid #1e2a45;
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+    margin-top: 10px;
+  }
+  button.secondary:hover { background: #1e2a45; color: #ddd8ce; }
+
+  /* Cards */
+  .card {
+    background: #0a1020;
+    border: 1px solid #16213a;
+    border-radius: 12px;
+    padding: 26px 30px;
+    margin-bottom: 16px;
+    animation: fadeUp 0.45s ease forwards;
+  }
+
+  .card-label {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #2e3d5e;
+    font-weight: 500;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .paper-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: #ede7da;
+    line-height: 1.45;
+    margin-bottom: 10px;
+  }
+
+  .authors {
+    font-size: 13px;
+    color: #7a8aa8;
+    line-height: 1.65;
+    margin-bottom: 8px;
+  }
+
+  .meta {
+    font-size: 12px;
+    color: #2e3d5e;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .meta .doi { color: #8a7a3a; }
+
+  /* Citation grid */
+  .cit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
+    animation: fadeUp 0.45s 0.1s ease both;
+  }
+
+  .cit-card {
+    background: #0a1020;
+    border-radius: 12px;
+    padding: 24px 26px;
+  }
+
+  .cit-source {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .cit-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 52px;
+    font-weight: 500;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .cit-sub {
+    font-size: 11px;
+    color: #2e3d5e;
+  }
+
+  /* Percentile */
+  .pct-card { animation: fadeUp 0.45s 0.2s ease both; }
+
+  .big-pct {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 68px;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .pct-suffix {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    color: #2e3d5e;
+    margin-left: 8px;
+    vertical-align: bottom;
+    line-height: 1.2;
+  }
+
+  .pct-desc {
+    font-size: 13px;
+    color: #4a5a7a;
+    margin-top: 6px;
+    margin-bottom: 20px;
+  }
+
+  .bar-track {
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(to right, #1e3a6e, #2a5f9e, #c9a843, #e07c44, #d14545);
+    position: relative;
+    margin-bottom: 6px;
+  }
+
+  .bar-marker {
+    position: absolute;
+    top: -7px;
+    width: 20px;
+    height: 20px;
+    background: #e8e2d4;
+    border-radius: 50%;
+    border: 3px solid #0a1020;
+    box-shadow: 0 0 0 2px #c9a843;
+    transform: translateX(-50%);
+  }
+
+  .bar-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #2e3d5e;
+    margin-bottom: 22px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: #141d30;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .stat-cell {
+    background: #0a1020;
+    padding: 16px 12px;
+    text-align: center;
+  }
+
+  .stat-val {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 18px;
+    color: #c0bab0;
+    margin-bottom: 4px;
+  }
+
+  .stat-lbl {
+    font-size: 10px;
+    color: #2e3d5e;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .note-text {
+    font-size: 11.5px;
+    color: #2e3d5e;
+    margin-top: 14px;
+    line-height: 1.6;
+  }
+
+  .conf-badge {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .conf-high   { background: #0d2a1a; color: #4dba82; border: 1px solid #1a4a2a; }
+  .conf-medium { background: #2a1f08; color: #c9a843; border: 1px solid #4a3a10; }
+  .conf-low    { background: #1a1020; color: #8a60a0; border: 1px solid #3a1a50; }
+
+  /* Loading */
+  .loading-box {
+    background: #0a1020;
+    border: 1px solid #141d30;
+    border-radius: 12px;
+    padding: 32px;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .loading-text {
+    font-size: 13px;
+    color: #3a4d6e;
+    font-family: 'IBM Plex Mono', monospace;
+    animation: pulse 1.6s infinite;
+  }
+
+  /* Error */
+  .error-box {
+    background: #130810;
+    border: 1px solid #4a1530;
+    border-radius: 12px;
+    padding: 18px 22px;
+    color: #c05070;
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+
+  /* Animations */
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+
+  #results { display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Citation Tracker</h1>
+  <span>CrossRef · Google Scholar · Percentile</span>
+</header>
+
+<main>
+
+  <!-- Settings -->
+  <button class="settings-toggle" onclick="toggleSettings()">
+    ⚙ Scholar API key settings
+  </button>
+  <div class="settings-panel" id="settingsPanel">
+    <label for="apiKeyInput">Anthropic API Key (for Google Scholar lookup)</label>
+    <input type="password" id="apiKeyInput" placeholder="sk-ant-..." style="flex:1; width:100%">
+    <button class="secondary" onclick="saveKey()">Save key</button>
+    <small>
+      Your key is stored in your browser only (localStorage) and never sent anywhere except the Anthropic API.
+      Without a key, Google Scholar citations will be skipped and only CrossRef data will be shown.
+    </small>
+  </div>
+
+  <!-- DOI input -->
+  <div class="input-row">
+    <input type="text" id="doiInput"
+      placeholder="DOI or article URL — e.g. 10.1017/S0003055422000338"
+      onkeydown="if(event.key==='Enter') lookup()">
+    <button class="primary" id="lookupBtn" onclick="lookup()">Look up</button>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading-box" id="loadingBox" style="display:none">
+    <p class="loading-text" id="loadingText">Working…</p>
+  </div>
+
+  <!-- Error -->
+  <div class="error-box" id="errorBox" style="display:none"></div>
+
+  <!-- Results -->
+  <div id="results">
+
+    <!-- Paper info -->
+    <div class="card" id="paperCard">
+      <div class="card-label">Article</div>
+      <div class="paper-title" id="paperTitle"></div>
+      <div class="authors" id="paperAuthors"></div>
+      <div class="meta" id="paperMeta"></div>
+    </div>
+
+    <!-- Citations -->
+    <div class="cit-grid">
+      <div class="cit-card" style="border: 1px solid #4c8ef528">
+        <div class="cit-source" style="color:#4c8ef5">CrossRef</div>
+        <div class="cit-num" style="color:#4c8ef5" id="xrefNum">—</div>
+        <div class="cit-sub">citations recorded</div>
+      </div>
+      <div class="cit-card" style="border: 1px solid #4dba8228">
+        <div class="cit-source" style="color:#4dba82">Google Scholar</div>
+        <div class="cit-num" style="color:#4dba82" id="scholarNum">—</div>
+        <div class="cit-sub" id="scholarSub">—</div>
+      </div>
+    </div>
+
+    <!-- Percentile -->
+    <div class="card pct-card" id="pctCard" style="display:none">
+      <div class="card-label" id="pctLabel"></div>
+      <div style="display:flex; align-items:flex-end; gap:4px; margin-bottom:4px">
+        <span class="big-pct" id="pctNum"></span>
+        <span class="pct-suffix">th percentile</span>
+      </div>
+      <p class="pct-desc" id="pctDesc"></p>
+      <div class="bar-track">
+        <div class="bar-marker" id="barMarker"></div>
+      </div>
+      <div class="bar-ticks">
+        <span>0</span><span>25</span><span>50</span><span>75</span><span>100</span>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-cell">
+          <div class="stat-val" id="statThis">—</div>
+          <div class="stat-lbl">This article</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-val" id="statMedian">—</div>
+          <div class="stat-lbl">Median</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-val" id="statMean">—</div>
+          <div class="stat-lbl">Mean</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-val" id="statP90">—</div>
+          <div class="stat-lbl">90th pct.</div>
+        </div>
+      </div>
+      <p class="note-text" id="pctNote"></p>
+    </div>
+
+    <div class="card" id="noPctCard" style="display:none; color:#2e3d5e; font-size:13px">
+      Percentile data unavailable for this journal and year.
+    </div>
+
+  </div><!-- /results -->
+
+</main>
+
+<script>
+// ── Config ─────────────────────────────────────────────────────────────────
+const ANTHROPIC_API = 'https://api.anthropic.com/v1/messages';
+const ANTHROPIC_MODEL = 'claude-sonnet-4-20250514';
+
+// ── Settings ───────────────────────────────────────────────────────────────
+function toggleSettings() {
+  const panel = document.getElementById('settingsPanel');
+  panel.classList.toggle('open');
+  const key = localStorage.getItem('anthropic_api_key') || '';
+  document.getElementById('apiKeyInput').value = key;
+}
+
+function saveKey() {
+  const key = document.getElementById('apiKeyInput').value.trim();
+  if (key) { localStorage.setItem('anthropic_api_key', key); alert('Key saved.'); }
+  else { localStorage.removeItem('anthropic_api_key'); alert('Key cleared.'); }
+}
+
+function getKey() { return localStorage.getItem('anthropic_api_key') || ''; }
+
+// ── Utilities ──────────────────────────────────────────────────────────────
+function extractDOI(raw) {
+  const m = raw.trim().match(/10\.\d{4,}\/[^\s]+/);
+  if (!m) return null;
+  return m[0].replace(/[.,;:\)}\]>'"]+$/, '');
+}
+
+function setLoading(msg) {
+  document.getElementById('loadingBox').style.display = 'block';
+  document.getElementById('loadingText').textContent = msg;
+  document.getElementById('errorBox').style.display = 'none';
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('lookupBtn').disabled = true;
+  document.getElementById('lookupBtn').textContent = 'Working…';
+}
+
+function setError(msg) {
+  document.getElementById('loadingBox').style.display = 'none';
+  document.getElementById('errorBox').style.display = 'block';
+  document.getElementById('errorBox').textContent = '⚠ ' + msg;
+  document.getElementById('lookupBtn').disabled = false;
+  document.getElementById('lookupBtn').textContent = 'Look up';
+}
+
+function pctColor(p) {
+  if (p >= 90) return '#e07c44';
+  if (p >= 75) return '#c9a843';
+  if (p >= 50) return '#5a9fd4';
+  return '#4a6090';
+}
+
+// ── CrossRef ───────────────────────────────────────────────────────────────
+async function fetchCrossRef(doi) {
+  const r = await fetch(`https://api.crossref.org/works/${encodeURIComponent(doi)}`);
+  if (!r.ok) throw new Error(`Article not found in CrossRef (${r.status}). Check the DOI.`);
+  return (await r.json()).message;
+}
+
+async function fetchJournalStats(issn, year, targetCit) {
+  const all = [];
+  let total = 0;
+  for (let offset = 0; offset < 2000; offset += 1000) {
+    try {
+      const url = `https://api.crossref.org/works?filter=issn:${issn},` +
+        `from-pub-date:${year}-01-01,until-pub-date:${year}-12-31` +
+        `&select=is-referenced-by-count&rows=1000&offset=${offset}`;
+      const r = await fetch(url);
+      if (!r.ok) break;
+      const d = await r.json();
+      total = d.message['total-results'];
+      const items = d.message.items || [];
+      items.forEach(it => all.push(it['is-referenced-by-count'] ?? 0));
+      if (items.length < 1000) break;
+    } catch { break; }
+  }
+  if (!all.length) return null;
+
+  const sorted = [...all].sort((a, b) => a - b);
+  const n = sorted.length;
+  const below = sorted.filter(c => c < targetCit).length;
+  const equal = sorted.filter(c => c === targetCit).length;
+  const percentile = Math.round(((below + equal * 0.5) / n) * 100);
+  const mean = all.reduce((s, v) => s + v, 0) / n;
+  const median = n % 2 === 0
+    ? (sorted[n/2-1] + sorted[n/2]) / 2
+    : sorted[Math.floor(n/2)];
+  const p90 = sorted[Math.floor(n * 0.9)];
+  return { percentile, mean: +mean.toFixed(1), median: +median.toFixed(1), p90, sampleSize: n, total };
+}
+
+// ── Google Scholar via Anthropic API ───────────────────────────────────────
+async function fetchScholar(doi, title, apiKey) {
+  if (!apiKey) return { found: false, citations: null };
+  try {
+    const r = await fetch(ANTHROPIC_API, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01',
+      },
+      body: JSON.stringify({
+        model: ANTHROPIC_MODEL,
+        max_tokens: 500,
+        tools: [{ type: 'web_search_20250305', name: 'web_search' }],
+        messages: [{
+          role: 'user',
+          content: `Search Google Scholar (scholar.google.com) for the paper with DOI ${doi} titled "${title}". ` +
+            `Find the "Cited by N" number. ` +
+            `Reply ONLY with valid JSON, no markdown: {"citations": NUMBER_OR_NULL, "found": true_or_false}`
+        }],
+      }),
+    });
+    const d = await r.json();
+    if (d.error) return { found: false, citations: null };
+    const text = (d.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+    const m = text.match(/\{[^}]*"citations"[^}]*\}/s);
+    if (m) {
+      try {
+        const p = JSON.parse(m[0]);
+        if (p.found && typeof p.citations === 'number') return p;
+        return { found: false, citations: null };
+      } catch {}
+    }
+    const nm = text.match(/"citations"\s*:\s*(\d+)/);
+    if (nm) return { found: true, citations: parseInt(nm[1]) };
+    return { found: false, citations: null };
+  } catch { return { found: false, citations: null }; }
+}
+
+// ── Main lookup ────────────────────────────────────────────────────────────
+async function lookup() {
+  const raw = document.getElementById('doiInput').value;
+  const doi = extractDOI(raw);
+  if (!doi) {
+    setError('No DOI found. Paste a DOI like 10.1017/S0003055422000338 or a URL containing one.');
+    return;
+  }
+
+  setLoading('→ Fetching article metadata from CrossRef…');
+
+  try {
+    // Step 1: CrossRef metadata
+    const w = await fetchCrossRef(doi);
+    const title   = w.title?.[0] || 'Unknown title';
+    const authors = (w.author || [])
+      .map(a => a.name || [a.given, a.family].filter(Boolean).join(' '))
+      .filter(Boolean);
+    const journal = (w['container-title'] || [])[0] || '';
+    const year    = (w.published || w['published-print'] || w['published-online'])
+                      ?.['date-parts']?.[0]?.[0];
+    const xrefCit = w['is-referenced-by-count'] ?? 0;
+    const issn    = (w.ISSN || [])[0];
+
+    // Render paper card
+    document.getElementById('paperTitle').textContent = title;
+    document.getElementById('paperAuthors').textContent =
+      authors.length > 0
+        ? authors.slice(0, 7).join(' · ') + (authors.length > 7 ? ` · +${authors.length - 7} more` : '')
+        : 'Authors unavailable';
+    document.getElementById('paperMeta').innerHTML =
+      [journal, year].filter(Boolean).join(' · ') +
+      ` · <span class="doi">${doi}</span>`;
+
+    // Citation counts
+    document.getElementById('xrefNum').textContent = xrefCit;
+    document.getElementById('scholarNum').textContent = '—';
+    document.getElementById('scholarSub').textContent = 'searching…';
+
+    // Show results early
+    document.getElementById('loadingBox').style.display = 'none';
+    document.getElementById('results').style.display = 'block';
+    document.getElementById('pctCard').style.display = 'none';
+    document.getElementById('noPctCard').style.display = 'none';
+    document.getElementById('lookupBtn').disabled = false;
+    document.getElementById('lookupBtn').textContent = 'Look up';
+
+    // Step 2: Google Scholar (parallel with journal stats)
+    const apiKey = getKey();
+    const scholarPromise = fetchScholar(doi, title, apiKey);
+
+    // Step 3: Journal percentile
+    if (issn && year) {
+      document.getElementById('loadingBox').style.display = 'block';
+      document.getElementById('loadingText').textContent =
+        `→ Sampling citation distribution: ${journal || 'journal'} · ${year}…`;
+      document.getElementById('lookupBtn').disabled = true;
+
+      const [scholar, stats] = await Promise.all([
+        scholarPromise,
+        fetchJournalStats(issn, year, xrefCit)
+      ]);
+
+      // Scholar result
+      if (scholar.found && typeof scholar.citations === 'number') {
+        document.getElementById('scholarNum').textContent = scholar.citations;
+        document.getElementById('scholarSub').textContent = 'citations found';
+      } else {
+        document.getElementById('scholarNum').textContent = '—';
+        document.getElementById('scholarSub').textContent = apiKey ? 'not found' : 'no API key';
+      }
+
+      // Percentile
+      if (stats) {
+        const col = pctColor(stats.percentile);
+        document.getElementById('pctNum').textContent = stats.percentile;
+        document.getElementById('pctNum').style.color = col;
+        document.getElementById('pctLabel').innerHTML =
+          `Citation percentile · ${journal} · ${year} · ` +
+          `${stats.sampleSize.toLocaleString()}${stats.total > stats.sampleSize ? ' of ' + stats.total.toLocaleString() : ''} articles`;
+        document.getElementById('pctDesc').textContent = stats.percentile >= 75
+          ? `This article ranks higher than ${stats.percentile}% of articles from the same journal and year (CrossRef data).`
+          : stats.percentile >= 50
+          ? 'This article is above the median for its journal and year (CrossRef data).'
+          : 'This article is below the median for its journal and year (CrossRef data).';
+        document.getElementById('barMarker').style.left =
+          Math.min(97, Math.max(3, stats.percentile)) + '%';
+        document.getElementById('statThis').textContent   = xrefCit;
+        document.getElementById('statMedian').textContent = stats.median;
+        document.getElementById('statMean').textContent   = stats.mean;
+        document.getElementById('statP90').textContent    = stats.p90;
+        document.getElementById('pctNote').textContent =
+          '* Percentile computed from CrossRef citation counts. Google Scholar counts are typically higher.';
+        document.getElementById('pctCard').style.display = 'block';
+      } else {
+        document.getElementById('noPctCard').style.display = 'block';
+      }
+
+    } else {
+      // No ISSN/year — just resolve Scholar
+      const scholar = await scholarPromise;
+      if (scholar.found && typeof scholar.citations === 'number') {
+        document.getElementById('scholarNum').textContent = scholar.citations;
+        document.getElementById('scholarSub').textContent = 'citations found';
+      } else {
+        document.getElementById('scholarNum').textContent = '—';
+        document.getElementById('scholarSub').textContent = apiKey ? 'not found' : 'no API key';
+      }
+      document.getElementById('noPctCard').style.display = 'block';
+    }
+
+    document.getElementById('loadingBox').style.display = 'none';
+    document.getElementById('lookupBtn').disabled = false;
+    document.getElementById('lookupBtn').textContent = 'Look up';
+
+  } catch(e) {
+    setError(e.message || 'An unexpected error occurred.');
+  }
+}
+</script>
+</body>
+</html>
