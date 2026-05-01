@@ -155,7 +155,7 @@
   /* Citation grid */
   .cit-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 14px;
     margin-bottom: 16px;
     animation: fadeUp 0.45s 0.1s ease both;
@@ -330,7 +330,7 @@
 
 <header>
   <h1>Citation Compare</h1>
-  <span>CrossRef · Percentile</span>
+  <span>CrossRef · OpenAlex · Percentile</span>
 </header>
 
 <main>
@@ -339,7 +339,7 @@
 
   <!-- Intro -->
   <p style="font-size: 15px; color: #4a5a7a; line-height: 1.7; margin-bottom: 28px;">
-    Welcome to Citation Compare. Enter an article link or DOI below to see how its citations compare to other publications from the same year and journal.
+    Welcome to Citation Compare. Enter an article link or DOI below to see how its citations compare to other publications from the same year and journal (based on CrossRef) and from the same year and subfield (based on OpenAlex).
   </p>
 
   <!-- DOI input -->
@@ -375,8 +375,14 @@
         <div class="cit-source" style="color:#4c8ef5">CrossRef</div>
         <div class="cit-num" style="color:#4c8ef5" id="xrefNum">—</div>
         <div class="cit-sub">citations recorded</div>
+        <div id="xrefExtra"></div>
       </div>
-
+      <div class="cit-card" style="border: 1px solid #c8e8d8">
+        <div class="cit-source" style="color:#2a9a70">OpenAlex</div>
+        <div class="cit-num" style="color:#2a9a70" id="oaNum">—</div>
+        <div class="cit-sub" id="oaSub">—</div>
+        <div id="oaExtra"></div>
+      </div>
     </div>
 
     <!-- Percentile -->
@@ -416,6 +422,23 @@
 
     <div class="card" id="noPctCard" style="display:none; color:#2e3d5e; font-size:13px">
       Percentile data unavailable for this journal and year.
+    </div>
+
+    <!-- OpenAlex breakdown -->
+    <div class="card pct-card" id="oaPctCard" style="display:none">
+      <div class="card-label" id="oaPctLabel"></div>
+      <div style="display:flex; align-items:flex-end; gap:4px; margin-bottom:4px">
+        <span class="big-pct" id="oaPctNum" style="color:#2a9a70"></span>
+        <span class="pct-suffix">th percentile</span>
+      </div>
+      <p class="pct-desc" id="oaPctDesc"></p>
+      <div class="bar-track">
+        <div class="bar-marker" id="oaBarMarker" style="box-shadow: 0 0 0 2px #2a9a70, 0 2px 6px rgba(0,0,0,0.15)"></div>
+      </div>
+      <div class="bar-ticks">
+        <span>0</span><span>25</span><span>50</span><span>75</span><span>100</span>
+      </div>
+      <p class="note-text" id="oaPctNote"></p>
     </div>
 
   </div><!-- /results -->
@@ -470,11 +493,38 @@ function pctColor(p) {
   return '#4a6090';
 }
 
+
+// ── OpenAlex journal stats ────────────────────────────────────────────────────
+// ── Shared badge helper ───────────────────────────────────────────────────────
+function pctBadge(pct) {
+  if (pct >= 99) return ' <span style="font-size:9px;background:#e8f7ef;color:#2a7a50;border:1px solid #b8e0cc;border-radius:3px;padding:1px 5px">top 1%</span>';
+  if (pct >= 90) return ' <span style="font-size:9px;background:#e8f0f8;color:#1a4a6e;border:1px solid #b3cfe8;border-radius:3px;padding:1px 5px">top 10%</span>';
+  if (pct >= 75) return ' <span style="font-size:9px;background:#f4f6f9;color:#4a5a7a;border:1px solid #dde2ec;border-radius:3px;padding:1px 5px">top 25%</span>';
+  return '';
+}
 // ── CrossRef ───────────────────────────────────────────────────────────────
 async function fetchCrossRef(doi) {
   const r = await fetch(`https://api.crossref.org/works/${encodeURIComponent(doi)}`);
   if (!r.ok) throw new Error(`Article not found in CrossRef (${r.status}). Check the DOI.`);
   return (await r.json()).message;
+}
+
+async function fetchOpenAlex(doi) {
+  const fields = 'cited_by_count,citation_normalized_percentile,primary_topic,id';
+  const r = await fetch(`https://api.openalex.org/works/https://doi.org/${encodeURIComponent(doi)}?select=${fields}`);
+  if (!r.ok) throw new Error(`OpenAlex: ${r.status}`);
+  const d = await r.json();
+  const pct = d.citation_normalized_percentile;
+  const oaId = d.id ? d.id.replace('https://openalex.org/', '') : null;
+  return {
+    citations:   d.cited_by_count ?? 0,
+    percentile:  pct ? Math.round(pct.value * 100) : null,
+    top1:        pct?.is_in_top_1_percent ?? false,
+    top10:       pct?.is_in_top_10_percent ?? false,
+    subfield:    d.primary_topic?.subfield?.display_name ?? null,
+    subfieldId:  d.primary_topic?.subfield?.id ?? null,
+    oaUrl:       oaId ? `https://openalex.org/${oaId}` : null,
+  };
 }
 
 async function fetchJournalStats(issn, year, targetCit) {
@@ -549,6 +599,8 @@ async function lookup() {
     document.getElementById('xrefNum').textContent = xrefCit;
 
     // Show results early
+    document.getElementById('oaNum').textContent = '—';
+    document.getElementById('oaSub').textContent = 'fetching…';
     document.getElementById('loadingBox').style.display = 'none';
     document.getElementById('results').style.display = 'block';
     document.getElementById('pctCard').style.display = 'none';
@@ -556,7 +608,48 @@ async function lookup() {
     document.getElementById('lookupBtn').disabled = false;
     document.getElementById('lookupBtn').textContent = 'Look up';
 
-    // Step 2: Journal percentile
+    // Step 2: OpenAlex citation count — always runs, independent of ISSN/year
+    fetchOpenAlex(doi).then(d => {
+      document.getElementById('oaNum').textContent = d.citations;
+      document.getElementById('oaSub').textContent = 'citations recorded';
+      // Inline card extras
+      const oaExtra = document.getElementById('oaExtra');
+      if (oaExtra) {
+        let html = '';
+        if (d.percentile !== null) {
+          const badge = pctBadge(d.percentile);
+          html += `<div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#2a9a70;margin-top:6px">${d.percentile}th pct. by subfield${badge}</div>`;
+        }
+        if (d.subfield) {
+          html += `<div style="font-size:11px;color:#8a96b0;margin-top:3px">${d.subfield}</div>`;
+        }
+        if (d.oaUrl) {
+          html += `<div style="margin-top:6px"><a href="${d.oaUrl}" target="_blank" style="font-size:11px;color:#2a6dd9;text-decoration:none;letter-spacing:0.04em">View on OpenAlex ↗</a></div>`;
+        }
+        oaExtra.innerHTML = html;
+      }
+      // OA breakdown card — use OpenAlex's own pre-computed percentile directly
+      if (d.percentile !== null) {
+        const pct = d.percentile;
+        document.getElementById('oaPctNum').textContent = pct;
+        document.getElementById('oaPctLabel').innerHTML =
+          `OpenAlex citation percentile · ${d.subfield || 'subfield'} · ${year}`;
+        document.getElementById('oaPctDesc').textContent = pct >= 75
+          ? `This article ranks higher than ${pct}% of articles in the same subfield and year (OpenAlex pre-computed).`
+          : pct >= 50
+          ? 'This article is above the median for its subfield and year (OpenAlex pre-computed).'
+          : 'This article is below the median for its subfield and year (OpenAlex pre-computed).';
+        document.getElementById('oaBarMarker').style.left = Math.min(97, Math.max(3, pct)) + '%';
+        document.getElementById('oaPctNote').textContent =
+          `* Pre-computed by OpenAlex. Normalised by subfield (${d.subfield || ''}), publication year, and work type.`;
+        document.getElementById('oaPctCard').style.display = 'block';
+      }
+    }).catch(() => {
+      document.getElementById('oaNum').textContent = '—';
+      document.getElementById('oaSub').textContent = 'unavailable';
+    });
+
+    // Step 3: Journal percentile
     if (issn && year) {
       document.getElementById('loadingBox').style.display = 'block';
       document.getElementById('loadingText').textContent =
@@ -587,6 +680,15 @@ async function lookup() {
         document.getElementById('pctNote').textContent =
           '* Percentile computed from CrossRef citation counts across all articles in this journal and year.';
         document.getElementById('pctCard').style.display = 'block';
+        // Also populate CrossRef card inline — matching OpenAlex card structure
+        const xrefExtra = document.getElementById('xrefExtra');
+        if (xrefExtra) {
+          const badge = pctBadge(stats.percentile);
+          xrefExtra.innerHTML =
+            `<div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4c8ef5;margin-top:6px">${stats.percentile}th pct. in journal${badge}</div>` +
+            `<div style="font-size:11px;color:#8a96b0;margin-top:3px">${journal} · ${year}</div>` +
+            `<div style="margin-top:6px"><a href="https://doi.org/${doi}" target="_blank" style="font-size:11px;color:#2a6dd9;text-decoration:none;letter-spacing:0.04em">View on CrossRef ↗</a></div>`;
+        }
       } else {
         document.getElementById('noPctCard').style.display = 'block';
       }
@@ -598,7 +700,6 @@ async function lookup() {
     document.getElementById('loadingBox').style.display = 'none';
     document.getElementById('lookupBtn').disabled = false;
     document.getElementById('lookupBtn').textContent = 'Look up';
-
   } catch(e) {
     setError(e.message || 'An unexpected error occurred.');
   }
