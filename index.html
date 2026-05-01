@@ -339,7 +339,7 @@
 
   <!-- Intro -->
   <p style="font-size: 15px; color: #4a5a7a; line-height: 1.7; margin-bottom: 28px;">
-    Welcome to Citation Compare. Enter an article link or DOI below to see how its citations compare to other publications from the same year and journal (based on CrossRef) and from the same year and subfield (based on OpenAlex).
+    Welcome to Citation Compare. Enter an article link or DOI below to see how its citations compare to other publications from the same year and journal.
   </p>
 
   <!-- DOI input -->
@@ -704,6 +704,16 @@ async function lookup() {
     setError(e.message || 'An unexpected error occurred.');
   }
 }
+
+// ── URL pre-fill ─────────────────────────────────────────────────────────────
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  const doi = params.get('doi');
+  if (doi) {
+    document.getElementById('doiInput').value = doi;
+    setTimeout(lookup, 150);
+  }
+})();
 </script>
 </body>
 </html>
