@@ -1,721 +1,796 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Citation Compare</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citation Compare</title>
+    <link rel="icon" type="image/png" href="data:image/png;base64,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">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+    *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
 
-  body {
-    min-height: 100vh;
-    background: #f4f6f9;
-    color: #1a2035;
-    font-family: 'DM Sans', sans-serif;
-  }
+    body {
+        min-height: 100vh;
+        background: #f4f6f9;
+        color: #1a2035;
+        font-family: 'DM Sans', sans-serif;
+    }
 
-  header {
-    border-bottom: 1px solid #dde2ec;
-    padding: 26px 40px;
-    display: flex;
-    align-items: baseline;
-    gap: 16px;
-    background: #ffffff;
-  }
+    header {
+        border-bottom: 1px solid #dde2ec;
+        padding: 26px 40px;
+        display: flex;
+        align-items: baseline;
+        gap: 16px;
+        background: #ffffff;
+    }
 
-  header h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 24px;
-    font-weight: 600;
-    color: #1a2035;
-    letter-spacing: 0.01em;
-  }
+    header h1 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 24px;
+        font-weight: 600;
+        color: #1a2035;
+        letter-spacing: 0.01em;
+    }
 
-  header span {
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #8a96b0;
-  }
+    header span {
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #8a96b0;
+    }
 
-  main {
-    max-width: 780px;
-    margin: 0 auto;
-    padding: 44px 24px 80px;
-  }
+    main {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 44px 24px 80px;
+    }/* Input row */
 
+    .input-row {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 44px;
+    }
 
+    input[type="text"], input[type="password"] {
+        flex: 1;
+        background: #ffffff;
+        border: 1px solid #dde2ec;
+        border-radius: 8px;
+        color: #1a2035;
+        font-size: 13.5px;
+        padding: 14px 18px;
+        font-family: 'IBM Plex Mono', monospace;
+        transition: border-color 0.2s;
+        outline: none;
+    }
 
-  /* Input row */
-  .input-row {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 44px;
-  }
+    input[type="text"]:focus, input[type="password"]:focus {
+        border-color: #2a6dd9;
+    }
 
-  input[type="text"], input[type="password"] {
-    flex: 1;
-    background: #ffffff;
-    border: 1px solid #dde2ec;
-    border-radius: 8px;
-    color: #1a2035;
-    font-size: 13.5px;
-    padding: 14px 18px;
-    font-family: 'IBM Plex Mono', monospace;
-    transition: border-color 0.2s;
-    outline: none;
-  }
-  input[type="text"]:focus, input[type="password"]:focus { border-color: #2a6dd9; }
+    button.primary {
+        background: #2a6dd9;
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        padding: 14px 26px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-family: 'DM Sans', sans-serif;
+        white-space: nowrap;
+        transition: opacity 0.15s;
+    }
 
-  button.primary {
-    background: #2a6dd9;
-    color: #ffffff;
-    border: none;
-    border-radius: 8px;
-    padding: 14px 26px;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    font-family: 'DM Sans', sans-serif;
-    white-space: nowrap;
-    transition: opacity 0.15s;
-  }
-  button.primary:hover:not(:disabled) { opacity: 0.82; }
-  button.primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    button.primary:hover:not(:disabled) {
+        opacity: 0.82;
+    }
 
-  button.secondary {
-    background: #f0f3f8;
-    color: #4a5a7a;
-    border: 1px solid #dde2ec;
-    border-radius: 6px;
-    padding: 10px 16px;
-    font-size: 11px;
-    font-weight: 500;
-    cursor: pointer;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    font-family: 'DM Sans', sans-serif;
-    transition: all 0.15s;
-    margin-top: 10px;
-  }
-  button.secondary:hover { background: #dde2ec; color: #1a2035; }
+    button.primary:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
 
-  /* Cards */
-  .card {
-    background: #ffffff;
-    border: 1px solid #dde2ec;
-    border-radius: 12px;
-    padding: 26px 30px;
-    margin-bottom: 16px;
-    animation: fadeUp 0.45s ease forwards;
-  }
+    button.secondary {
+        background: #f0f3f8;
+        color: #4a5a7a;
+        border: 1px solid #dde2ec;
+        border-radius: 6px;
+        padding: 10px 16px;
+        font-size: 11px;
+        font-weight: 500;
+        cursor: pointer;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        font-family: 'DM Sans', sans-serif;
+        transition: all 0.15s;
+        margin-top: 10px;
+    }
 
-  .card-label {
-    font-size: 10px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: #8a96b0;
-    font-weight: 500;
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
+    button.secondary:hover {
+        background: #dde2ec;
+        color: #1a2035;
+    }/* Cards */
 
-  .paper-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 22px;
-    font-weight: 500;
-    color: #1a2035;
-    line-height: 1.45;
-    margin-bottom: 10px;
-  }
+    .card {
+        background: #ffffff;
+        border: 1px solid #dde2ec;
+        border-radius: 12px;
+        padding: 26px 30px;
+        margin-bottom: 16px;
+        animation: fadeUp 0.45s ease forwards;
+    }
 
-  .authors {
-    font-size: 13px;
-    color: #4a5a7a;
-    line-height: 1.65;
-    margin-bottom: 8px;
-  }
+    .card-label {
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #8a96b0;
+        font-weight: 500;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
 
-  .meta {
-    font-size: 12px;
-    color: #8a96b0;
-    font-family: 'IBM Plex Mono', monospace;
-  }
+    .paper-title {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 22px;
+        font-weight: 500;
+        color: #1a2035;
+        line-height: 1.45;
+        margin-bottom: 10px;
+    }
 
-  .meta .doi { color: #2a6dd9; }
+    .authors {
+        font-size: 13px;
+        color: #4a5a7a;
+        line-height: 1.65;
+        margin-bottom: 8px;
+    }
 
-  /* Citation grid */
-  .cit-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    margin-bottom: 16px;
-    animation: fadeUp 0.45s 0.1s ease both;
-  }
+    .meta {
+        font-size: 12px;
+        color: #8a96b0;
+        font-family: 'IBM Plex Mono', monospace;
+    }
 
-  .cit-card {
-    background: #ffffff;
-    border-radius: 12px;
-    padding: 24px 26px;
-  }
+    .meta .doi {
+        color: #2a6dd9;
+    }/* Citation grid */
 
-  .cit-source {
-    font-size: 10px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    font-weight: 600;
-    margin-bottom: 10px;
-  }
+    .cit-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-bottom: 16px;
+        animation: fadeUp 0.45s 0.1s ease both;
+    }
 
-  .cit-num {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 52px;
-    font-weight: 500;
-    line-height: 1;
-    margin-bottom: 4px;
-  }
+    .cit-card {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 24px 26px;
+    }
 
-  .cit-sub {
-    font-size: 11px;
-    color: #8a96b0;
-  }
+    .cit-source {
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
 
-  /* Percentile */
-  .pct-card { animation: fadeUp 0.45s 0.2s ease both; }
+    .cit-num {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 52px;
+        font-weight: 500;
+        line-height: 1;
+        margin-bottom: 4px;
+    }
 
-  .big-pct {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 68px;
-    font-weight: 500;
-    line-height: 1;
-  }
+    .cit-sub {
+        font-size: 11px;
+        color: #8a96b0;
+    }/* Percentile */
 
-  .pct-suffix {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 28px;
-    color: #8a96b0;
-    margin-left: 8px;
-    vertical-align: bottom;
-    line-height: 1.2;
-  }
+    .pct-card {
+        animation: fadeUp 0.45s 0.2s ease both;
+    }
 
-  .pct-desc {
-    font-size: 13px;
-    color: #4a5a7a;
-    margin-top: 6px;
-    margin-bottom: 20px;
-  }
+    .big-pct {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 68px;
+        font-weight: 500;
+        line-height: 1;
+    }
 
-  .bar-track {
-    height: 6px;
-    border-radius: 3px;
-    background: linear-gradient(to right, #a8c4f0, #2a6dd9, #f0c040, #e07c44, #d14545);
-    position: relative;
-    margin-bottom: 6px;
-  }
+    .pct-suffix {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 28px;
+        color: #8a96b0;
+        margin-left: 8px;
+        vertical-align: bottom;
+        line-height: 1.2;
+    }
 
-  .bar-marker {
-    position: absolute;
-    top: -7px;
-    width: 20px;
-    height: 20px;
-    background: #ffffff;
-    border-radius: 50%;
-    border: 3px solid #ffffff;
-    box-shadow: 0 0 0 2px #2a6dd9, 0 2px 6px rgba(0,0,0,0.15);
-    transform: translateX(-50%);
-  }
+    .pct-desc {
+        font-size: 13px;
+        color: #4a5a7a;
+        margin-top: 6px;
+        margin-bottom: 20px;
+    }
 
-  .bar-ticks {
-    display: flex;
-    justify-content: space-between;
-    font-size: 10px;
-    color: #8a96b0;
-    margin-bottom: 22px;
-  }
+    .bar-track {
+        height: 6px;
+        border-radius: 3px;
+        background: linear-gradient(to right, #a8c4f0, #2a6dd9, #f0c040, #e07c44, #d14545);
+        position: relative;
+        margin-bottom: 6px;
+    }
 
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
-    background: #dde2ec;
-    border-radius: 8px;
-    overflow: hidden;
-  }
+    .bar-marker {
+        position: absolute;
+        top: -7px;
+        width: 20px;
+        height: 20px;
+        background: #ffffff;
+        border-radius: 50%;
+        border: 3px solid #ffffff;
+        box-shadow: 0 0 0 2px #2a6dd9, 0 2px 6px rgba(0, 0, 0, 0.15);
+        transform: translateX(-50%);
+    }
 
-  .stat-cell {
-    background: #f4f6f9;
-    padding: 16px 12px;
-    text-align: center;
-  }
+    .bar-ticks {
+        display: flex;
+        justify-content: space-between;
+        font-size: 10px;
+        color: #8a96b0;
+        margin-bottom: 22px;
+    }
 
-  .stat-val {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 18px;
-    color: #1a2035;
-    margin-bottom: 4px;
-  }
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        background: #dde2ec;
+        border-radius: 8px;
+        overflow: hidden;
+    }
 
-  .stat-lbl {
-    font-size: 10px;
-    color: #8a96b0;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-  }
+    .stat-cell {
+        background: #f4f6f9;
+        padding: 16px 12px;
+        text-align: center;
+    }
 
-  .note-text {
-    font-size: 11.5px;
-    color: #8a96b0;
-    margin-top: 14px;
-    line-height: 1.6;
-  }
+    .stat-val {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 18px;
+        color: #1a2035;
+        margin-bottom: 4px;
+    }
 
-  .conf-badge {
-    display: inline-block;
-    font-size: 9px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    padding: 2px 8px;
-    border-radius: 4px;
-    font-weight: 600;
-  }
-  .conf-high   { background: #e8f7ef; color: #2a7a50; border: 1px solid #b8e0cc; }
-  .conf-medium { background: #fef8e8; color: #8a6010; border: 1px solid #f0d880; }
-  .conf-low    { background: #f3eef8; color: #6a40a0; border: 1px solid #d0b8e8; }
+    .stat-lbl {
+        font-size: 10px;
+        color: #8a96b0;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+    }
 
-  /* Loading */
-  .loading-box {
-    background: #ffffff;
-    border: 1px solid #dde2ec;
-    border-radius: 12px;
-    padding: 32px;
-    text-align: center;
-    margin-bottom: 16px;
-  }
+    .note-text {
+        font-size: 11.5px;
+        color: #8a96b0;
+        margin-top: 14px;
+        line-height: 1.6;
+    }
 
-  .loading-text {
-    font-size: 13px;
-    color: #8a96b0;
-    font-family: 'IBM Plex Mono', monospace;
-    animation: pulse 1.6s infinite;
-  }
+    .conf-badge {
+        display: inline-block;
+        font-size: 9px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-weight: 600;
+    }
 
-  /* Error */
-  .error-box {
-    background: #fff5f7;
-    border: 1px solid #f0b8c0;
-    border-radius: 12px;
-    padding: 18px 22px;
-    color: #c03050;
-    font-size: 13px;
-    margin-bottom: 16px;
-  }
+    .conf-high {
+        background: #e8f7ef;
+        color: #2a7a50;
+        border: 1px solid #b8e0cc;
+    }
 
-  /* Animations */
-  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
-  @keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+    .conf-medium {
+        background: #fef8e8;
+        color: #8a6010;
+        border: 1px solid #f0d880;
+    }
 
-  #results { display: none; }
-</style>
+    .conf-low {
+        background: #f3eef8;
+        color: #6a40a0;
+        border: 1px solid #d0b8e8;
+    }/* Loading */
+
+    .loading-box {
+        background: #ffffff;
+        border: 1px solid #dde2ec;
+        border-radius: 12px;
+        padding: 32px;
+        text-align: center;
+        margin-bottom: 16px;
+    }
+
+    .loading-text {
+        font-size: 13px;
+        color: #8a96b0;
+        font-family: 'IBM Plex Mono', monospace;
+        animation: pulse 1.6s infinite;
+    }/* Error */
+
+    .error-box {
+        background: #fff5f7;
+        border: 1px solid #f0b8c0;
+        border-radius: 12px;
+        padding: 18px 22px;
+        color: #c03050;
+        font-size: 13px;
+        margin-bottom: 16px;
+    }/* Animations */
+
+    @keyframes pulse {
+        0%, 100% {
+            opacity:1
+        }
+
+        50% {
+            opacity: 0.3
+        }
+    }
+
+    @keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform:translateY(14px)
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0)
+        }
+    }
+
+    #results {
+        display: none;
+    }
+    </style>
 </head>
 <body>
 
-<header>
-  <h1>Citation Compare</h1>
-  <span>CrossRef · OpenAlex · Percentile</span>
-</header>
+    <header>
+        <h1>Citation Compare</h1>
+        <span>CrossRef · OpenAlex · Percentile</span>
+    </header>
 
-<main>
+    <main>
 
+        <!-- Intro -->
+        <p style="font-size: 15px; color: #4a5a7a; line-height: 1.7; margin-bottom: 28px;">
+            Welcome to Citation Compare. Enter an article link or DOI below to see how its citations compare to other publications from the same year and journal.
+          </p>
 
-
-  <!-- Intro -->
-  <p style="font-size: 15px; color: #4a5a7a; line-height: 1.7; margin-bottom: 28px;">
-    Welcome to Citation Compare. Enter an article link or DOI below to see how its citations compare to other publications from the same year and journal.
-  </p>
-
-  <!-- DOI input -->
-  <div class="input-row">
-    <input type="text" id="doiInput"
-      placeholder="DOI or article URL — e.g. 10.1017/S0003055422000338"
-      onkeydown="if(event.key==='Enter') lookup()">
-    <button class="primary" id="lookupBtn" onclick="lookup()">Look up</button>
-  </div>
-
-  <!-- Loading -->
-  <div class="loading-box" id="loadingBox" style="display:none">
-    <p class="loading-text" id="loadingText">Working…</p>
-  </div>
-
-  <!-- Error -->
-  <div class="error-box" id="errorBox" style="display:none"></div>
-
-  <!-- Results -->
-  <div id="results">
-
-    <!-- Paper info -->
-    <div class="card" id="paperCard">
-      <div class="card-label">Article</div>
-      <div class="paper-title" id="paperTitle"></div>
-      <div class="authors" id="paperAuthors"></div>
-      <div class="meta" id="paperMeta"></div>
-    </div>
-
-    <!-- Citations -->
-    <div class="cit-grid">
-      <div class="cit-card" style="border: 1px solid #c8d8f8">
-        <div class="cit-source" style="color:#4c8ef5">CrossRef</div>
-        <div class="cit-num" style="color:#4c8ef5" id="xrefNum">—</div>
-        <div class="cit-sub">citations recorded</div>
-        <div id="xrefExtra"></div>
-      </div>
-      <div class="cit-card" style="border: 1px solid #c8e8d8">
-        <div class="cit-source" style="color:#2a9a70">OpenAlex</div>
-        <div class="cit-num" style="color:#2a9a70" id="oaNum">—</div>
-        <div class="cit-sub" id="oaSub">—</div>
-        <div id="oaExtra"></div>
-      </div>
-    </div>
-
-    <!-- Percentile -->
-    <div class="card pct-card" id="pctCard" style="display:none">
-      <div class="card-label" id="pctLabel"></div>
-      <div style="display:flex; align-items:flex-end; gap:4px; margin-bottom:4px">
-        <span class="big-pct" id="pctNum"></span>
-        <span class="pct-suffix">th percentile</span>
-      </div>
-      <p class="pct-desc" id="pctDesc"></p>
-      <div class="bar-track">
-        <div class="bar-marker" id="barMarker"></div>
-      </div>
-      <div class="bar-ticks">
-        <span>0</span><span>25</span><span>50</span><span>75</span><span>100</span>
-      </div>
-      <div class="stats-grid">
-        <div class="stat-cell">
-          <div class="stat-val" id="statThis">—</div>
-          <div class="stat-lbl">This article</div>
+        <!-- DOI input -->
+        <div class="input-row">
+            <input type="text" id="doiInput" placeholder="DOI or article URL — e.g. 10.1017/S0003055422000338" onkeydown="if(event.key==='Enter') lookup()">
+            <button class="primary" id="lookupBtn" onclick="lookup()">Look up</button>
         </div>
-        <div class="stat-cell">
-          <div class="stat-val" id="statMedian">—</div>
-          <div class="stat-lbl">Median</div>
+
+        <!-- Loading -->
+        <div class="loading-box" id="loadingBox" style="display:none">
+            <p class="loading-text" id="loadingText">Working…</p>
         </div>
-        <div class="stat-cell">
-          <div class="stat-val" id="statMean">—</div>
-          <div class="stat-lbl">Mean</div>
+
+        <!-- Error -->
+        <div class="error-box" id="errorBox" style="display:none"></div>
+
+        <!-- Results -->
+        <div id="results">
+
+            <!-- Paper info -->
+            <div class="card" id="paperCard">
+                <div class="card-label">Article</div>
+                <div class="paper-title" id="paperTitle"></div>
+                <div class="authors" id="paperAuthors"></div>
+                <div class="meta" id="paperMeta"></div>
+            </div>
+
+            <!-- Citations -->
+            <div class="cit-grid">
+                <div class="cit-card" style="border: 1px solid #c8d8f8">
+                    <div class="cit-source" style="color:#4c8ef5">CrossRef</div>
+                    <div class="cit-num" style="color:#4c8ef5" id="xrefNum">—</div>
+                    <div class="cit-sub">citations recorded</div>
+                    <div id="xrefExtra"></div>
+                </div>
+                <div class="cit-card" style="border: 1px solid #c8e8d8">
+                    <div class="cit-source" style="color:#2a9a70">OpenAlex</div>
+                    <div class="cit-num" style="color:#2a9a70" id="oaNum">—</div>
+                    <div class="cit-sub" id="oaSub">—</div>
+                    <div id="oaExtra"></div>
+                </div>
+            </div>
+
+            <!-- Percentile -->
+            <div class="card pct-card" id="pctCard" style="display:none">
+                <div class="card-label" id="pctLabel"></div>
+                <div style="display:flex; align-items:flex-end; gap:4px; margin-bottom:4px">
+                    <span class="big-pct" id="pctNum"></span>
+                    <span class="pct-suffix">th percentile</span>
+                </div>
+                <p class="pct-desc" id="pctDesc"></p>
+                <div class="bar-track">
+                    <div class="bar-marker" id="barMarker"></div>
+                </div>
+                <div class="bar-ticks">
+                    <span>0</span>
+                    <span>25</span>
+                    <span>50</span>
+                    <span>75</span>
+                    <span>100</span>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-cell">
+                        <div class="stat-val" id="statThis">—</div>
+                        <div class="stat-lbl">This article</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-val" id="statMedian">—</div>
+                        <div class="stat-lbl">Median</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-val" id="statMean">—</div>
+                        <div class="stat-lbl">Mean</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-val" id="statP90">—</div>
+                        <div class="stat-lbl">90th pct.</div>
+                    </div>
+                </div>
+                <p class="note-text" id="pctNote"></p>
+            </div>
+
+            <div class="card" id="noPctCard" style="display:none; color:#2e3d5e; font-size:13px">
+                  Percentile data unavailable for this journal and year.
+                </div>
+
+            <!-- OpenAlex breakdown -->
+            <div class="card pct-card" id="oaPctCard" style="display:none">
+                <div class="card-label" id="oaPctLabel"></div>
+                <div style="display:flex; align-items:flex-end; gap:4px; margin-bottom:4px">
+                    <span class="big-pct" id="oaPctNum" style="color:#2a9a70"></span>
+                    <span class="pct-suffix">th percentile</span>
+                </div>
+                <p class="pct-desc" id="oaPctDesc"></p>
+                <div class="bar-track">
+                    <div class="bar-marker" id="oaBarMarker" style="box-shadow: 0 0 0 2px #2a9a70, 0 2px 6px rgba(0,0,0,0.15)"></div>
+                </div>
+                <div class="bar-ticks">
+                    <span>0</span>
+                    <span>25</span>
+                    <span>50</span>
+                    <span>75</span>
+                    <span>100</span>
+                </div>
+                <p class="note-text" id="oaPctNote"></p>
+            </div>
+
         </div>
-        <div class="stat-cell">
-          <div class="stat-val" id="statP90">—</div>
-          <div class="stat-lbl">90th pct.</div>
-        </div>
-      </div>
-      <p class="note-text" id="pctNote"></p>
-    </div>
+        <!-- /results -->
 
-    <div class="card" id="noPctCard" style="display:none; color:#2e3d5e; font-size:13px">
-      Percentile data unavailable for this journal and year.
-    </div>
+    </main>
 
-    <!-- OpenAlex breakdown -->
-    <div class="card pct-card" id="oaPctCard" style="display:none">
-      <div class="card-label" id="oaPctLabel"></div>
-      <div style="display:flex; align-items:flex-end; gap:4px; margin-bottom:4px">
-        <span class="big-pct" id="oaPctNum" style="color:#2a9a70"></span>
-        <span class="pct-suffix">th percentile</span>
-      </div>
-      <p class="pct-desc" id="oaPctDesc"></p>
-      <div class="bar-track">
-        <div class="bar-marker" id="oaBarMarker" style="box-shadow: 0 0 0 2px #2a9a70, 0 2px 6px rgba(0,0,0,0.15)"></div>
-      </div>
-      <div class="bar-ticks">
-        <span>0</span><span>25</span><span>50</span><span>75</span><span>100</span>
-      </div>
-      <p class="note-text" id="oaPctNote"></p>
-    </div>
+    <footer style="text-align:center; padding: 24px; font-size: 12px; color: #8a96b0; border-top: 1px solid #dde2ec; background: #ffffff;">
 
-  </div><!-- /results -->
+          Written by 
+        <a href="https://www.ortuttnauer.com" target="_blank" style="color: #2a6dd9; text-decoration: none;">Or Tuttnauer</a>
+        , assisted by Claude
+    </footer>
 
-</main>
+    <script>
+    // ── Config ─────────────────────────────────────────────────────────────────
 
-<footer style="text-align:center; padding: 24px; font-size: 12px; color: #8a96b0; border-top: 1px solid #dde2ec; background: #ffffff;">
-  Written by <a href="https://www.ortuttnauer.com" target="_blank" style="color: #2a6dd9; text-decoration: none;">Or Tuttnauer</a>, assisted by Claude
-</footer>
-
-<script>
-// ── Config ─────────────────────────────────────────────────────────────────
-
-// ── Settings ───────────────────────────────────────────────────────────────
-function toggleSettings() {
-  const panel = document.getElementById('settingsPanel');
-  panel.classList.toggle('open');
-}
-
-function saveKey() {
-}
-
-
-// ── Utilities ──────────────────────────────────────────────────────────────
-function extractDOI(raw) {
-  const m = raw.trim().match(/10\.\d{4,}\/[^\s]+/);
-  if (!m) return null;
-  return m[0].replace(/[.,;:\)}\]>'"]+$/, '');
-}
-
-function setLoading(msg) {
-  document.getElementById('loadingBox').style.display = 'block';
-  document.getElementById('loadingText').textContent = msg;
-  document.getElementById('errorBox').style.display = 'none';
-  document.getElementById('results').style.display = 'none';
-  document.getElementById('lookupBtn').disabled = true;
-  document.getElementById('lookupBtn').textContent = 'Working…';
-}
-
-function setError(msg) {
-  document.getElementById('loadingBox').style.display = 'none';
-  document.getElementById('errorBox').style.display = 'block';
-  document.getElementById('errorBox').textContent = '⚠ ' + msg;
-  document.getElementById('lookupBtn').disabled = false;
-  document.getElementById('lookupBtn').textContent = 'Look up';
-}
-
-function pctColor(p) {
-  if (p >= 90) return '#e07c44';
-  if (p >= 75) return '#c9a843';
-  if (p >= 50) return '#5a9fd4';
-  return '#4a6090';
-}
-
-
-// ── OpenAlex journal stats ────────────────────────────────────────────────────
-// ── Shared badge helper ───────────────────────────────────────────────────────
-function pctBadge(pct) {
-  if (pct >= 99) return ' <span style="font-size:9px;background:#e8f7ef;color:#2a7a50;border:1px solid #b8e0cc;border-radius:3px;padding:1px 5px">top 1%</span>';
-  if (pct >= 90) return ' <span style="font-size:9px;background:#e8f0f8;color:#1a4a6e;border:1px solid #b3cfe8;border-radius:3px;padding:1px 5px">top 10%</span>';
-  if (pct >= 75) return ' <span style="font-size:9px;background:#f4f6f9;color:#4a5a7a;border:1px solid #dde2ec;border-radius:3px;padding:1px 5px">top 25%</span>';
-  return '';
-}
-// ── CrossRef ───────────────────────────────────────────────────────────────
-async function fetchCrossRef(doi) {
-  const r = await fetch(`https://api.crossref.org/works/${encodeURIComponent(doi)}`);
-  if (!r.ok) throw new Error(`Article not found in CrossRef (${r.status}). Check the DOI.`);
-  return (await r.json()).message;
-}
-
-async function fetchOpenAlex(doi) {
-  const fields = 'cited_by_count,citation_normalized_percentile,primary_topic,id';
-  const r = await fetch(`https://api.openalex.org/works/https://doi.org/${encodeURIComponent(doi)}?select=${fields}`);
-  if (!r.ok) throw new Error(`OpenAlex: ${r.status}`);
-  const d = await r.json();
-  const pct = d.citation_normalized_percentile;
-  const oaId = d.id ? d.id.replace('https://openalex.org/', '') : null;
-  return {
-    citations:   d.cited_by_count ?? 0,
-    percentile:  pct ? Math.round(pct.value * 100) : null,
-    top1:        pct?.is_in_top_1_percent ?? false,
-    top10:       pct?.is_in_top_10_percent ?? false,
-    subfield:    d.primary_topic?.subfield?.display_name ?? null,
-    subfieldId:  d.primary_topic?.subfield?.id ?? null,
-    oaUrl:       oaId ? `https://openalex.org/${oaId}` : null,
-  };
-}
-
-async function fetchJournalStats(issn, year, targetCit) {
-  const all = [];
-  let total = 0;
-  for (let offset = 0; offset < 2000; offset += 1000) {
-    try {
-      const url = `https://api.crossref.org/works?filter=issn:${issn},` +
-        `from-pub-date:${year}-01-01,until-pub-date:${year}-12-31` +
-        `&select=is-referenced-by-count&rows=1000&offset=${offset}`;
-      const r = await fetch(url);
-      if (!r.ok) break;
-      const d = await r.json();
-      total = d.message['total-results'];
-      const items = d.message.items || [];
-      items.forEach(it => all.push(it['is-referenced-by-count'] ?? 0));
-      if (items.length < 1000) break;
-    } catch { break; }
-  }
-  if (!all.length) return null;
-
-  const sorted = [...all].sort((a, b) => a - b);
-  const n = sorted.length;
-  const below = sorted.filter(c => c < targetCit).length;
-  const equal = sorted.filter(c => c === targetCit).length;
-  const percentile = Math.round(((below + equal * 0.5) / n) * 100);
-  const mean = all.reduce((s, v) => s + v, 0) / n;
-  const median = n % 2 === 0
-    ? (sorted[n/2-1] + sorted[n/2]) / 2
-    : sorted[Math.floor(n/2)];
-  const p90 = sorted[Math.floor(n * 0.9)];
-  return { percentile, mean: +mean.toFixed(1), median: +median.toFixed(1), p90, sampleSize: n, total };
-}
-
-
-
-// ── Main lookup ────────────────────────────────────────────────────────────
-async function lookup() {
-  const raw = document.getElementById('doiInput').value;
-  const doi = extractDOI(raw);
-  if (!doi) {
-    setError('No DOI found. Paste a DOI like 10.1017/S0003055422000338 or a URL containing one.');
-    return;
-  }
-
-  setLoading('→ Fetching article metadata from CrossRef…');
-
-  try {
-    // Step 1: CrossRef metadata
-    const w = await fetchCrossRef(doi);
-    const title   = w.title?.[0] || 'Unknown title';
-    const authors = (w.author || [])
-      .map(a => a.name || [a.given, a.family].filter(Boolean).join(' '))
-      .filter(Boolean);
-    const journal = (w['container-title'] || [])[0] || '';
-    const year    = (w.published || w['published-print'] || w['published-online'])
-                      ?.['date-parts']?.[0]?.[0];
-    const xrefCit = w['is-referenced-by-count'] ?? 0;
-    const issn    = (w.ISSN || [])[0];
-
-    // Render paper card
-    document.getElementById('paperTitle').textContent = title;
-    document.getElementById('paperAuthors').textContent =
-      authors.length > 0
-        ? authors.slice(0, 7).join(' · ') + (authors.length > 7 ? ` · +${authors.length - 7} more` : '')
-        : 'Authors unavailable';
-    document.getElementById('paperMeta').innerHTML =
-      [journal, year].filter(Boolean).join(' · ') +
-      ` · <span class="doi">${doi}</span>`;
-
-    // Citation counts
-    document.getElementById('xrefNum').textContent = xrefCit;
-
-    // Show results early
-    document.getElementById('oaNum').textContent = '—';
-    document.getElementById('oaSub').textContent = 'fetching…';
-    document.getElementById('loadingBox').style.display = 'none';
-    document.getElementById('results').style.display = 'block';
-    document.getElementById('pctCard').style.display = 'none';
-    document.getElementById('noPctCard').style.display = 'none';
-    document.getElementById('lookupBtn').disabled = false;
-    document.getElementById('lookupBtn').textContent = 'Look up';
-
-    // Step 2: OpenAlex citation count — always runs, independent of ISSN/year
-    fetchOpenAlex(doi).then(d => {
-      document.getElementById('oaNum').textContent = d.citations;
-      document.getElementById('oaSub').textContent = 'citations recorded';
-      // Inline card extras
-      const oaExtra = document.getElementById('oaExtra');
-      if (oaExtra) {
-        let html = '';
-        if (d.percentile !== null) {
-          const badge = pctBadge(d.percentile);
-          html += `<div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#2a9a70;margin-top:6px">${d.percentile}th pct. by subfield${badge}</div>`;
-        }
-        if (d.subfield) {
-          html += `<div style="font-size:11px;color:#8a96b0;margin-top:3px">${d.subfield}</div>`;
-        }
-        if (d.oaUrl) {
-          html += `<div style="margin-top:6px"><a href="${d.oaUrl}" target="_blank" style="font-size:11px;color:#2a6dd9;text-decoration:none;letter-spacing:0.04em">View on OpenAlex ↗</a></div>`;
-        }
-        oaExtra.innerHTML = html;
-      }
-      // OA breakdown card — use OpenAlex's own pre-computed percentile directly
-      if (d.percentile !== null) {
-        const pct = d.percentile;
-        document.getElementById('oaPctNum').textContent = pct;
-        document.getElementById('oaPctLabel').innerHTML =
-          `OpenAlex citation percentile · ${d.subfield || 'subfield'} · ${year}`;
-        document.getElementById('oaPctDesc').textContent = pct >= 75
-          ? `This article ranks higher than ${pct}% of articles in the same subfield and year (OpenAlex pre-computed).`
-          : pct >= 50
-          ? 'This article is above the median for its subfield and year (OpenAlex pre-computed).'
-          : 'This article is below the median for its subfield and year (OpenAlex pre-computed).';
-        document.getElementById('oaBarMarker').style.left = Math.min(97, Math.max(3, pct)) + '%';
-        document.getElementById('oaPctNote').textContent =
-          `* Pre-computed by OpenAlex. Normalised by subfield (${d.subfield || ''}), publication year, and work type.`;
-        document.getElementById('oaPctCard').style.display = 'block';
-      }
-    }).catch(() => {
-      document.getElementById('oaNum').textContent = '—';
-      document.getElementById('oaSub').textContent = 'unavailable';
-    });
-
-    // Step 3: Journal percentile
-    if (issn && year) {
-      document.getElementById('loadingBox').style.display = 'block';
-      document.getElementById('loadingText').textContent =
-        `→ Sampling citation distribution: ${journal || 'journal'} · ${year}…`;
-      document.getElementById('lookupBtn').disabled = true;
-
-      const stats = await fetchJournalStats(issn, year, xrefCit);
-
-      // Percentile
-      if (stats) {
-        const col = pctColor(stats.percentile);
-        document.getElementById('pctNum').textContent = stats.percentile;
-        document.getElementById('pctNum').style.color = col;
-        document.getElementById('pctLabel').innerHTML =
-          `Citation percentile · ${journal} · ${year} · ` +
-          `${stats.sampleSize.toLocaleString()}${stats.total > stats.sampleSize ? ' of ' + stats.total.toLocaleString() : ''} articles`;
-        document.getElementById('pctDesc').textContent = stats.percentile >= 75
-          ? `This article ranks higher than ${stats.percentile}% of articles from the same journal and year (CrossRef data).`
-          : stats.percentile >= 50
-          ? 'This article is above the median for its journal and year (CrossRef data).'
-          : 'This article is below the median for its journal and year (CrossRef data).';
-        document.getElementById('barMarker').style.left =
-          Math.min(97, Math.max(3, stats.percentile)) + '%';
-        document.getElementById('statThis').textContent   = xrefCit;
-        document.getElementById('statMedian').textContent = stats.median;
-        document.getElementById('statMean').textContent   = stats.mean;
-        document.getElementById('statP90').textContent    = stats.p90;
-        document.getElementById('pctNote').textContent =
-          '* Percentile computed from CrossRef citation counts across all articles in this journal and year.';
-        document.getElementById('pctCard').style.display = 'block';
-        // Also populate CrossRef card inline — matching OpenAlex card structure
-        const xrefExtra = document.getElementById('xrefExtra');
-        if (xrefExtra) {
-          const badge = pctBadge(stats.percentile);
-          xrefExtra.innerHTML =
-            `<div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4c8ef5;margin-top:6px">${stats.percentile}th pct. in journal${badge}</div>` +
-            `<div style="font-size:11px;color:#8a96b0;margin-top:3px">${journal} · ${year}</div>` +
-            `<div style="margin-top:6px"><a href="https://doi.org/${doi}" target="_blank" style="font-size:11px;color:#2a6dd9;text-decoration:none;letter-spacing:0.04em">View on CrossRef ↗</a></div>`;
-        }
-      } else {
-        document.getElementById('noPctCard').style.display = 'block';
-      }
-
-    } else {
-      document.getElementById('noPctCard').style.display = 'block';
+    // ── Settings ───────────────────────────────────────────────────────────────
+    function toggleSettings() {
+        const panel = document.getElementById('settingsPanel');
+        panel.classList.toggle('open');
     }
 
-    document.getElementById('loadingBox').style.display = 'none';
-    document.getElementById('lookupBtn').disabled = false;
-    document.getElementById('lookupBtn').textContent = 'Look up';
-  } catch(e) {
-    setError(e.message || 'An unexpected error occurred.');
-  }
-}
+    function saveKey() {
+    }
 
-// ── URL pre-fill ─────────────────────────────────────────────────────────────
-(function() {
-  const params = new URLSearchParams(window.location.search);
-  const raw = params.get('doi');
-  if (raw) {
-    // Use the same extractDOI logic as the search box — accepts DOI, doi.org URL, or article URL
-    const doi = extractDOI(raw) || raw.trim();
-    document.getElementById('doiInput').value = doi;
-    setTimeout(lookup, 150);
-  }
-})();
-</script>
+    // ── Utilities ──────────────────────────────────────────────────────────────
+    function extractDOI(raw) {
+        const m = raw.trim().match(/10\.\d{4,}\/[^\s]+/);
+        if (!m)
+            return null;
+        return m[0].replace(/[.,;:\)}\]>'"]+$/, '');
+    }
+
+    function setLoading(msg) {
+        document.getElementById('loadingBox').style.display = 'block';
+        document.getElementById('loadingText').textContent = msg;
+        document.getElementById('errorBox').style.display = 'none';
+        document.getElementById('results').style.display = 'none';
+        document.getElementById('lookupBtn').disabled = true;
+        document.getElementById('lookupBtn').textContent = 'Working…';
+    }
+
+    function setError(msg) {
+        document.getElementById('loadingBox').style.display = 'none';
+        document.getElementById('errorBox').style.display = 'block';
+        document.getElementById('errorBox').textContent = '⚠ ' + msg;
+        document.getElementById('lookupBtn').disabled = false;
+        document.getElementById('lookupBtn').textContent = 'Look up';
+    }
+
+    function pctColor(p) {
+        if (p >= 90)
+            return '#e07c44';
+        if (p >= 75)
+            return '#c9a843';
+        if (p >= 50)
+            return '#5a9fd4';
+        return '#4a6090';
+    }
+
+    // ── OpenAlex journal stats ────────────────────────────────────────────────────
+    // ── Shared badge helper ───────────────────────────────────────────────────────
+    function pctBadge(pct) {
+        if (pct >= 99)
+            return ' <span style="font-size:9px;background:#e8f7ef;color:#2a7a50;border:1px solid #b8e0cc;border-radius:3px;padding:1px 5px">top 1%</span>';
+        if (pct >= 90)
+            return ' <span style="font-size:9px;background:#e8f0f8;color:#1a4a6e;border:1px solid #b3cfe8;border-radius:3px;padding:1px 5px">top 10%</span>';
+        if (pct >= 75)
+            return ' <span style="font-size:9px;background:#f4f6f9;color:#4a5a7a;border:1px solid #dde2ec;border-radius:3px;padding:1px 5px">top 25%</span>';
+        return '';
+    }
+    // ── CrossRef ───────────────────────────────────────────────────────────────
+    async function fetchCrossRef(doi) {
+        const r = await fetch(`https://api.crossref.org/works/${encodeURIComponent(doi)}`);
+        if (!r.ok)
+            throw new Error(`Article not found in CrossRef (${r.status}). Check the DOI.`);
+        return (await r.json()).message;
+    }
+
+    async function fetchOpenAlex(doi) {
+        const fields = 'cited_by_count,citation_normalized_percentile,primary_topic,id';
+        const r = await fetch(`https://api.openalex.org/works/https://doi.org/${encodeURIComponent(doi)}?select=${fields}`);
+        if (!r.ok)
+            throw new Error(`OpenAlex: ${r.status}`);
+        const d = await r.json();
+        const pct = d.citation_normalized_percentile;
+        const oaId = d.id ? d.id.replace('https://openalex.org/', '') : null;
+        return {
+            citations: d.cited_by_count ?? 0,
+            percentile: pct ? Math.round(pct.value * 100) : null,
+            top1: pct?.is_in_top_1_percent ?? false,
+            top10: pct?.is_in_top_10_percent ?? false,
+            subfield: d.primary_topic?.subfield?.display_name ?? null,
+            subfieldId: d.primary_topic?.subfield?.id ?? null,
+            oaUrl: oaId ? `https://openalex.org/${oaId}` : null,
+        };
+    }
+
+    async function fetchJournalStats(issn, year, targetCit) {
+        const all = [];
+        let total = 0;
+        for (let offset = 0; offset < 2000; offset += 1000) {
+            try {
+                const url = `https://api.crossref.org/works?filter=issn:${issn},` +
+                `from-pub-date:${year}-01-01,until-pub-date:${year}-12-31` +
+                `&select=is-referenced-by-count&rows=1000&offset=${offset}`;
+                const r = await fetch(url);
+                if (!r.ok)
+                    break;
+                const d = await r.json();
+                total = d.message['total-results'];
+                const items = d.message.items || [];
+                items.forEach(it => all.push(it['is-referenced-by-count'] ?? 0));
+                if (items.length < 1000)
+                    break;
+            } catch {
+                break;
+            }
+        }
+        if (!all.length)
+            return null;
+
+        const sorted = [...all].sort((a, b) => a - b);
+        const n = sorted.length;
+        const below = sorted.filter(c => c < targetCit).length;
+        const equal = sorted.filter(c => c === targetCit).length;
+        const percentile = Math.round(((below + equal * 0.5) / n) * 100);
+        const mean = all.reduce((s, v) => s + v, 0) / n;
+        const median = n % 2 === 0
+        ? (sorted[n / 2 - 1] + sorted[n / 2]) / 2
+        : sorted[Math.floor(n / 2)];
+        const p90 = sorted[Math.floor(n * 0.9)];
+        return {
+            percentile,
+            mean: +mean.toFixed(1),
+            median: +median.toFixed(1),
+            p90,
+            sampleSize: n,
+            total
+        };
+    }
+
+    // ── Main lookup ────────────────────────────────────────────────────────────
+    async function lookup() {
+        const raw = document.getElementById('doiInput').value;
+        const doi = extractDOI(raw);
+        if (!doi) {
+            setError('No DOI found. Paste a DOI like 10.1017/S0003055422000338 or a URL containing one.');
+            return;
+        }
+
+        setLoading('→ Fetching article metadata from CrossRef…');
+
+        try {
+            // Step 1: CrossRef metadata
+            const w = await fetchCrossRef(doi);
+            const title = w.title?.[0] || 'Unknown title';
+            const authors = (w.author || [])
+            .map(a => a.name || [a.given, a.family].filter(Boolean).join(' '))
+            .filter(Boolean);
+            const journal = (w['container-title'] || [])[0] || '';
+            const year = (w.published || w['published-print'] || w['published-online'])
+            ?.['date-parts']?.[0]?.[0];
+            const xrefCit = w['is-referenced-by-count'] ?? 0;
+            const issn = (w.ISSN || [])[0];
+
+            // Render paper card
+            document.getElementById('paperTitle').textContent = title;
+            document.getElementById('paperAuthors').textContent =
+            authors.length > 0
+            ? authors.slice(0, 7).join(' · ') + (authors.length > 7 ? ` · +${authors.length - 7} more` : '')
+            : 'Authors unavailable';
+            document.getElementById('paperMeta').innerHTML =
+            [journal, year].filter(Boolean).join(' · ') +
+            ` · <span class="doi">${doi}</span>`;
+
+            // Citation counts
+            document.getElementById('xrefNum').textContent = xrefCit;
+
+            // Show results early
+            document.getElementById('oaNum').textContent = '—';
+            document.getElementById('oaSub').textContent = 'fetching…';
+            document.getElementById('loadingBox').style.display = 'none';
+            document.getElementById('results').style.display = 'block';
+            document.getElementById('pctCard').style.display = 'none';
+            document.getElementById('noPctCard').style.display = 'none';
+            document.getElementById('lookupBtn').disabled = false;
+            document.getElementById('lookupBtn').textContent = 'Look up';
+
+            // Step 2: OpenAlex citation count — always runs, independent of ISSN/year
+            fetchOpenAlex(doi).then(d => {
+                document.getElementById('oaNum').textContent = d.citations;
+                document.getElementById('oaSub').textContent = 'citations recorded';
+                // Inline card extras
+                const oaExtra = document.getElementById('oaExtra');
+                if (oaExtra) {
+                    let html = '';
+                    if (d.percentile !== null) {
+                        const badge = pctBadge(d.percentile);
+                        html += `<div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#2a9a70;margin-top:6px">${d.percentile}th pct. by subfield${badge}</div>`;
+                    }
+                    if (d.subfield) {
+                        html += `<div style="font-size:11px;color:#8a96b0;margin-top:3px">${d.subfield}</div>`;
+                    }
+                    if (d.oaUrl) {
+                        html += `<div style="margin-top:6px"><a href="${d.oaUrl}" target="_blank" style="font-size:11px;color:#2a6dd9;text-decoration:none;letter-spacing:0.04em">View on OpenAlex ↗</a></div>`;
+                    }
+                    oaExtra.innerHTML = html;
+                }
+                // OA breakdown card — use OpenAlex's own pre-computed percentile directly
+                if (d.percentile !== null) {
+                    const pct = d.percentile;
+                    document.getElementById('oaPctNum').textContent = pct;
+                    document.getElementById('oaPctLabel').innerHTML =
+                    `OpenAlex citation percentile · ${d.subfield || 'subfield'} · ${year}`;
+                    document.getElementById('oaPctDesc').textContent = pct >= 75
+                    ? `This article ranks higher than ${pct}% of articles in the same subfield and year (OpenAlex pre-computed).`
+                    : pct >= 50
+                    ? 'This article is above the median for its subfield and year (OpenAlex pre-computed).'
+                    : 'This article is below the median for its subfield and year (OpenAlex pre-computed).';
+                    document.getElementById('oaBarMarker').style.left = Math.min(97, Math.max(3, pct)) + '%';
+                    document.getElementById('oaPctNote').textContent =
+                    `* Pre-computed by OpenAlex. Normalised by subfield (${d.subfield || ''}), publication year, and work type.`;
+                    document.getElementById('oaPctCard').style.display = 'block';
+                }
+            }).catch(() => {
+                document.getElementById('oaNum').textContent = '—';
+                document.getElementById('oaSub').textContent = 'unavailable';
+            });
+
+            // Step 3: Journal percentile
+            if (issn && year) {
+                document.getElementById('loadingBox').style.display = 'block';
+                document.getElementById('loadingText').textContent =
+                `→ Sampling citation distribution: ${journal || 'journal'} · ${year}…`;
+                document.getElementById('lookupBtn').disabled = true;
+
+                const stats = await fetchJournalStats(issn, year, xrefCit);
+
+                // Percentile
+                if (stats) {
+                    const col = pctColor(stats.percentile);
+                    document.getElementById('pctNum').textContent = stats.percentile;
+                    document.getElementById('pctNum').style.color = col;
+                    document.getElementById('pctLabel').innerHTML =
+                    `Citation percentile · ${journal} · ${year} · ` +
+                    `${stats.sampleSize.toLocaleString()}${stats.total > stats.sampleSize ? ' of ' + stats.total.toLocaleString() : ''} articles`;
+                    document.getElementById('pctDesc').textContent = stats.percentile >= 75
+                    ? `This article ranks higher than ${stats.percentile}% of articles from the same journal and year (CrossRef data).`
+                    : stats.percentile >= 50
+                    ? 'This article is above the median for its journal and year (CrossRef data).'
+                    : 'This article is below the median for its journal and year (CrossRef data).';
+                    document.getElementById('barMarker').style.left =
+                    Math.min(97, Math.max(3, stats.percentile)) + '%';
+                    document.getElementById('statThis').textContent = xrefCit;
+                    document.getElementById('statMedian').textContent = stats.median;
+                    document.getElementById('statMean').textContent = stats.mean;
+                    document.getElementById('statP90').textContent = stats.p90;
+                    document.getElementById('pctNote').textContent =
+                    '* Percentile computed from CrossRef citation counts across all articles in this journal and year.';
+                    document.getElementById('pctCard').style.display = 'block';
+                    // Also populate CrossRef card inline — matching OpenAlex card structure
+                    const xrefExtra = document.getElementById('xrefExtra');
+                    if (xrefExtra) {
+                        const badge = pctBadge(stats.percentile);
+                        xrefExtra.innerHTML =
+                        `<div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#4c8ef5;margin-top:6px">${stats.percentile}th pct. in journal${badge}</div>` +
+                        `<div style="font-size:11px;color:#8a96b0;margin-top:3px">${journal} · ${year}</div>` +
+                        `<div style="margin-top:6px"><a href="https://doi.org/${doi}" target="_blank" style="font-size:11px;color:#2a6dd9;text-decoration:none;letter-spacing:0.04em">View on CrossRef ↗</a></div>`;
+                    }
+                } else {
+                    document.getElementById('noPctCard').style.display = 'block';
+                }
+
+            } else {
+                document.getElementById('noPctCard').style.display = 'block';
+            }
+
+            document.getElementById('loadingBox').style.display = 'none';
+            document.getElementById('lookupBtn').disabled = false;
+            document.getElementById('lookupBtn').textContent = 'Look up';
+        } catch (e) {
+            setError(e.message || 'An unexpected error occurred.');
+        }
+    }
+
+    // ── URL pre-fill ─────────────────────────────────────────────────────────────
+    (function() {
+        const params = new URLSearchParams(window.location.search);
+        const raw = params.get('doi');
+        if (raw) {
+            // Use the same extractDOI logic as the search box — accepts DOI, doi.org URL, or article URL
+            const doi = extractDOI(raw) || raw.trim();
+            document.getElementById('doiInput').value = doi;
+            setTimeout(lookup, 150);
+        }
+    })();
+    </script>
 </body>
 </html>
